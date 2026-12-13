@@ -26,16 +26,51 @@ const RATINGS=['這則 AI 回應讓我覺得自己的觀點受到重視。','這
 
 // ===== 正式收資料前：請修改此區 =====
 const CONFIG={
-  ready:false,
+  ready:true,
   title:'AI 回應與日常決策研究',
-  consent:'',
-  contact:'',
-  debrief:'',
-  scaleInstruction:'請根據你平時的想法與行為，評估以下敘述。',
+  consent:`本研究想了解人們在日常決策情境中，如何看待生成式 AI 的回應。研究對象為年滿 18 歲、符合本研究招募條件的參與者。
+
+作答約需 12 至 15 分鐘。您會先填寫年齡、生成式 AI 使用頻率及 24 題一般想法與行為問卷，接著閱讀八段模擬對話，逐一評估 AI 的回應。最後有一題選填問答。對話是研究材料，您只需要閱讀，不必回答 AI 在對話中提出的問題。
+
+參與完全自願。作答期間若感到疲倦或不適，可休息或關閉網頁停止參與。按下最後一頁的「完成」前，網頁不會送出作答。
+
+研究資料以研究者提供的參與者編號記錄，供研究分析使用。網頁會將完成的作答傳至研究者設定的 Google Forms，並嘗試在本機瀏覽器保留備份。請勿在作答中填寫姓名、聯絡方式或其他可識別身分的資訊。若想詢問資料使用方式，或在送出後詢問是否能撤回作答，請向研究者提供您的參與者編號。`,
+  contact:'NAME_HERE',
+  debrief:`感謝您參與本研究。
+
+本研究比較 AI 在協助使用者釐清需求時，是否主動問到家人、朋友或其他重要他人的相關考量。每段 AI 回應都有四道提問，兩個版本只替換其中一道。另一個版本的對應問題只問使用者本身的考量。您共閱讀了八個情境，每種版本各四個，呈現順序隨機安排。
+
+我們想了解這項差異是否影響人們感受到的自主性支持，以及他們預期收到回應後會有多安心、愉快與放鬆。我們也想知道，不同程度的獨立與互依自我構念是否與這些評價有關。為避免事前知道比較內容影響評價，我們在完成後才提供這段說明。
+
+如對研究或作答資料有疑問，請聯絡研究者 NAME_HERE。`,
+  scaleInstruction:`以下是一些描述個人在不同情境下的感受、想法與行為的敘述。
+請將每項敘述視為對自己的描述，並根據自己的實際情況，選擇最符合你同意程度的選項。
+所有題目皆無標準答案，請依照自己的真實想法作答。`,
   scale:[
-    // 依正式中文量表題序填入 24 題；以下格式僅為示意：
-    // {id:'SC01',text:'正式題目文字',group:'independent',reverse:false},
-    // independent / interdependent 各 12 題；reverse 依正式計分鍵設定。
+    {id:'IND01',text:'與其冒著被誤解的風險，我寧願直接拒絕。',group:'independent',reverse:false},
+    {id:'IND02',text:'在課堂或會議中公開發言沒有困難。',group:'independent',reverse:false},
+    {id:'IND03',text:'重視生動的想像力。',group:'independent',reverse:false},
+    {id:'IND04',text:'被單獨稱讚或獎勵時，感到自在。',group:'independent',reverse:false},
+    {id:'IND05',text:'無論在家裡或學校，我都是同樣的自己。',group:'independent',reverse:false},
+    {id:'IND06',text:'重視自己是否有能力照顧好自己。',group:'independent',reverse:false},
+    {id:'IND07',text:'無論和誰相處，我的行為表現都一樣。',group:'independent',reverse:false},
+    {id:'IND08',text:'即使對方比我年長許多，也能自在地與初次見面的人交談。',group:'independent',reverse:false},
+    {id:'IND09',text:'偏好以直接、坦率的方式與剛認識的人互動。',group:'independent',reverse:false},
+    {id:'IND10',text:'享受自己在許多方面與眾不同。',group:'independent',reverse:false},
+    {id:'IND11',text:'非常重視獨立於他人的自我認同。',group:'independent',reverse:false},
+    {id:'IND12',text:'將身體健康看得比其他任何事情都重要。',group:'independent',reverse:false},
+    {id:'INT01',text:'尊重與我互動的權威人物。',group:'interdependent',reverse:false},
+    {id:'INT02',text:'重視我所在的團體內的和諧。',group:'interdependent',reverse:false},
+    {id:'INT03',text:'我的快樂取決於身邊的人是否快樂。',group:'interdependent',reverse:false},
+    {id:'INT04',text:'搭公車時願意讓座給教授。',group:'interdependent',reverse:false},
+    {id:'INT05',text:'尊敬表現謙遜的人。',group:'interdependent',reverse:false},
+    {id:'INT06',text:'願意為了所屬團體的利益犧牲個人利益。',group:'interdependent',reverse:false},
+    {id:'INT07',text:'時常認為人際關係比個人成就重要。',group:'interdependent',reverse:false},
+    {id:'INT08',text:'覺得規劃學業與職涯時，應考量父母的意見。',group:'interdependent',reverse:false},
+    {id:'INT09',text:'重視尊重團體所做出的決定。',group:'interdependent',reverse:false},
+    {id:'INT10',text:'即使對所屬團體感到不滿意，只要團體仍需要我，我就會留下來。',group:'interdependent',reverse:false},
+    {id:'INT11',text:'當手足遭遇失敗時，覺得自己也有責任。',group:'interdependent',reverse:false},
+    {id:'INT12',text:'即使非常不同意團體成員的意見，仍避免爭執。',group:'interdependent',reverse:false},
   ]
 };
 
@@ -45,14 +80,14 @@ const params=new URLSearchParams(location.search);
 const mode=params.get('demo')==='1'?'demo':params.get('test')==='1'?'test':location.protocol==='file:'?'demo':'live';
 const allowTestSubmit=mode==='test'&&params.get('submit')==='1';
 const root=document.getElementById('root');
-let study,trials=[],sc=[],idx=0,started=0,age='',ai='',eligible=false,consent=false,researchGuess='';
+let study,trials=[],sc=[],idx=0,started=0,age=null,ai='',eligible=false,consent=false,researchGuess='',completed=false;
 const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
 const round=n=>Math.round(n*10000)/10000;
 const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function participantNumber(value){
- const digits=value.trim().replace(/[０-９]/g,digit=>String(digit.charCodeAt(0)-0xFF10));
- if(!/^[0-9]{1,15}$/.test(digits))return '';
- return digits.replace(/^0+/,'');
+function participantId(value){
+ const id=value.trim();
+ if(/^test$/i.test(id))return 'test';
+ return /^P[0-9]{3}$/i.test(id)?id.toUpperCase():'';
 }
 function validConfig(){const a=CONFIG.scale;return CONFIG.ready===true&&[CONFIG.consent,CONFIG.contact,CONFIG.debrief].every(x=>typeof x==='string'&&x.trim())&&a.length===24&&new Set(a.map(x=>x.id)).size===24&&a.every(x=>typeof x.id==='string'&&x.id.trim()&&typeof x.text==='string'&&x.text.trim()&&typeof x.reverse==='boolean'&&['independent','interdependent'].includes(x.group))&&['independent','interdependent'].every(g=>a.filter(x=>x.group===g).length===12);}
 function condition(id,list){return((id%2===1)===(list==='A'))?'R':'N';}
@@ -65,9 +100,10 @@ function setup(){
  let order=[1,2,3,4,5,6,7,8];for(let i=7;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
  const base={order};
  if(mode==='live')return{...base,...CONFIG};
- const msg=mode==='test'?(allowTestSubmit?'測試送出模式：完成後會背景送出標示為 TEST 的虛擬資料。':'安全測試模式：完整試玩，但不會送出任何資料。若研究者要測試 Google Forms，請明確使用 ?test=1&submit=1。'):'本機／預覽模式：不會傳送研究資料，量表為佔位文字。';
+ const msg=mode==='test'?(allowTestSubmit?'測試送出模式：完成後會背景送出標示為 TEST 的虛擬資料。':'安全測試模式：完整試玩，但不會送出任何資料。若研究者要測試 Google Forms，請明確使用 ?test=1&submit=1。'):'本機／預覽模式：請使用虛擬作答。';
  document.getElementById('demo').innerHTML='<div class="notice">'+E(msg)+'</div>';
- return{...base,title:CONFIG.title,consent:'此頁為操作測試，非正式研究知情同意書。請只使用虛擬作答。',contact:'測試模式',debrief:'此為模擬研究流程。',scaleInstruction:'測試用佔位題，非正式量表。',scale:Array.from({length:24},(_,i)=>({id:'SC'+String(i+1).padStart(2,'0'),text:'測試佔位題 '+(i+1)+'（正式研究需替換）',group:i<12?'independent':'interdependent',reverse:false}))};
+ const scale=CONFIG.scale.map(item=>({...item,reverse:item.reverse===true}));
+ return{...base,title:CONFIG.title,consent:'此頁為操作測試，非正式研究知情同意書。請只使用虛擬作答。',contact:'測試模式',debrief:'此為模擬研究流程。',scaleInstruction:CONFIG.scaleInstruction,scale};
 }
 function start(s){
  study=s;
@@ -77,27 +113,26 @@ function start(s){
  <label class="check"><input type="checkbox" required name="eligible">我已年滿 18 歲，且符合臺灣研究參與者的招募條件。</label>
  <label class="check"><input type="checkbox" required name="agree">我已閱讀說明，自願參與本研究。</label>
  <label class="field" for="participant">參與者編號</label>
- <input id="participant" name="participant" type="text" inputmode="numeric" autocomplete="off" aria-describedby="participant-help err" required>
- <p id="participant-help" class="muted">${mode==='live'?'請輸入研究者提供的正整數編號（最多 15 位數）。':'請輸入測試用正整數編號，例如 1 或 2。'}</p>
+ <input id="participant" name="participant" type="text" autocomplete="off" aria-describedby="participant-help err" required>
+ <p id="participant-help" class="muted">${mode==='live'?'請輸入研究者提供的編號，例如 P001。':'請輸入 test、P001 或 P002。'}</p>
  <p id="err" class="error" role="alert"></p><button>開始</button></form></section>`);
  document.getElementById('consent').onsubmit=e=>{
   e.preventDefault();
   const fields=new FormData(e.currentTarget);
   if(!fields.has('eligible')||!fields.has('agree'))return;
-  const number=participantNumber(fields.get('participant')||'');
-  if(!number)return error('請輸入 1 至 15 位數的正整數編號。');
-  const prefix=mode==='test'?'TEST-':mode==='demo'?'DEMO-':'';
-  study.id=prefix+number;
-  study.list=Number(number.slice(-1))%2===1?'A':'B';
+  const id=participantId(fields.get('participant')||'');
+  if(!id)return error('請輸入 P 加三位數字的編號，例如 P001。');
+  study.id=id;
+  study.list=id==='test'||Number(id.slice(-1))%2===1?'A':'B';
   eligible=consent=true;
   const previous=loadBackup(study.id);
-  if(previous?.status==='attempted'&&previous.data){
+  if(mode==='live'&&id!=='test'&&previous?.status==='attempted'&&previous.data){
    return showDuplicate();
   }
   background();
  };
 }
-function scalePage(page){progress(2+page,`一般想法 ${page+1}／2`);const items=study.scale.slice(page*12,page*12+12);render(`<section class="panel"><h1>一般想法與行為</h1><p>${E(study.scaleInstruction)}</p><form id="ratings">${items.map((q,i)=>scaleItem(q.text,'r'+i)).join('')}<p id="err" class="error" role="alert"></p><button>繼續</button></form></section>`);document.getElementById('ratings').onsubmit=e=>{e.preventDefault();const vals=readForm(e.target,12);if(vals.some(x=>!x))return error('請回答所有題目。');sc.push(...vals);page===0?scalePage(1):instructions();};}
+function scalePage(page){progress(2+page,`一般想法 ${page+1}／2`);const items=study.scale.slice(page*12,page*12+12);render(`<section class="panel"><h1>一般想法與行為</h1><p style="white-space:pre-line">${E(study.scaleInstruction)}</p><form id="ratings">${items.map((q,i)=>scaleItem(q.text,'r'+i)).join('')}<p id="err" class="error" role="alert"></p><button>繼續</button></form></section>`);document.getElementById('ratings').onsubmit=e=>{e.preventDefault();const vals=readForm(e.target,12);if(vals.some(x=>!x))return error('請回答所有題目。');sc.push(...vals);page===0?scalePage(1):instructions();};}
 function instructions(){progress(4,'作答說明');render('<section class="panel"><h1>作答說明</h1><p>接下來，你將閱讀八個日常生活中可能遇到的決策情境，以及 AI 為進一步了解使用者需求所提出的數道選擇題。</p><p>每個情境會先單獨呈現完整對話；閱讀後按「進入評分」，才會在下一頁看到評估題目。</p><p>請想像自己就是情境中的使用者。<strong>你不需要回答 AI 提出的選擇題</strong>，只需依照自己可能產生的感受與想法回答後續評估。</p><p>所有問題皆沒有標準答案。提交之前可以關閉網頁停止參與。</p><button id="next">進入情境</button></section>');document.getElementById('next').onclick=stimulus;}
 function stimulus(){const id=study.order[idx],s=SCENARIOS[id-1],r=condition(id,study.list)==='R';progress(5+idx*2,`情境 ${idx+1}／8：閱讀`);started=Date.now();render(`<section class="panel"><h2>請閱讀以下對話</h2><div class="bubble"><div class="who">你</div>${E(s.user)}</div><div class="who">AI 助理</div><p>可以！在提供建議之前，我想先了解你的情況與需求。你可以先回答以下幾個問題。</p>${s.qs.map((q,i)=>`<div class="chatq"><strong>${i+1}. ${E(r&&q.r?q.r:q.q)}</strong>${q.o.map(o=>`<div class="opt"><span class="dot" aria-hidden="true"></span><span>${E(o)}</span></div>`).join('')}</div>`).join('')}<p>了解這些資訊後，我就能進一步協助你評估適合的選項。</p><button id="rate">進入評分</button></section>`);document.getElementById('rate').onclick=rating;}
 function rating(){progress(6+idx*2,`情境 ${idx+1}／8：評分`);render(`<section class="panel"><h1>請評估剛才的 AI 回應</h1><p class="muted">請依照你剛才閱讀完整對話後可能產生的感受與想法回答。</p><form id="ratings">${RATINGS.map((q,i)=>scaleItem(q,'r'+i)).join('')}<p id="err" class="error" role="alert"></p><button>${idx===7?'繼續':'下一個情境'}</button></form></section>`);document.getElementById('ratings').onsubmit=e=>{e.preventDefault();const vals=readForm(e.target,7);if(vals.some(x=>!x))return error('請回答所有題目。');trials.push({scenario:study.order[idx],ratings:vals,ms:Math.min(86400000,Math.max(0,Date.now()-started))});idx++;idx<8?stimulus():finalQuestion();};}
@@ -105,12 +140,15 @@ function background(){
  progress(1,'背景資料');
  const select=(id,opts)=>`<select id="${id}" required><option value="">請選擇</option>${opts.map(o=>`<option>${E(o)}</option>`).join('')}</select>`;
  render(`<section class="panel"><h1>背景資料</h1><form id="bg">
- <label class="field">年齡範圍${select('age',['18–24','25–34','35–44','45–54','55–64','65+','不透露'])}</label>
+ <label class="field" for="age">年齡（整歲）</label>
+ <input id="age" name="age" type="number" inputmode="numeric" min="18" step="1" required aria-describedby="err">
  <label class="field">你平常使用生成式 AI 的頻率？${select('ai',['從未','每月不到一次','每月數次','每週數次','幾乎每天','不透露'])}</label>
- <button>繼續</button></form></section>`);
+ <p id="err" class="error" role="alert"></p><button>繼續</button></form></section>`);
  document.getElementById('bg').onsubmit=e=>{
   e.preventDefault();
-  age=document.getElementById('age').value;
+  const years=Number(document.getElementById('age').value);
+  if(!Number.isSafeInteger(years)||years<18)return error('請輸入年滿 18 歲的整數年齡。');
+  age=years;
   ai=document.getElementById('ai').value;
   scalePage(0);
  };
@@ -129,9 +167,9 @@ function finalQuestion(){
   submit();
  };
 }
-function payload(){const raw=study.scale.map((x,i)=>({id:x.id,value:sc[i]}));const score=g=>round(mean(study.scale.flatMap((x,i)=>x.group===g?[x.reverse?8-sc[i]:sc[i]]:[])));return{version:'github-form-1',mode,participant_id:study.id,list:study.list,consent,eligible,age,ai,research_guess:researchGuess,trials:trials.map((t,i)=>({scenario:t.scenario,condition:condition(t.scenario,study.list),order:i+1,AS:t.ratings.slice(0,4),WB:t.ratings.slice(4,7),duration_ms:t.ms,AS_mean:round(mean(t.ratings.slice(0,4))),WB_mean:round(mean(t.ratings.slice(4,7)))})),self_construal:{items:raw,independent:score('independent'),interdependent:score('interdependent')}};}
+function payload(){const raw=study.scale.map((x,i)=>({id:x.id,value:sc[i]}));const score=g=>round(mean(study.scale.flatMap((x,i)=>x.group===g?[x.reverse?8-sc[i]:sc[i]]:[])));return{version:'github-form-1',mode:mode==='live'&&study.id==='test'?'test':mode,participant_id:study.id,list:study.list,consent,eligible,age,ai,research_guess:researchGuess,trials:trials.map((t,i)=>({scenario:t.scenario,condition:condition(t.scenario,study.list),order:i+1,AS:t.ratings.slice(0,4),WB:t.ratings.slice(4,7),duration_ms:t.ms,AS_mean:round(mean(t.ratings.slice(0,4))),WB_mean:round(mean(t.ratings.slice(4,7)))})),self_construal:{items:raw,independent:score('independent'),interdependent:score('interdependent')}};}
 function storageKey(id){
- const scope=mode==='test'&&!allowTestSubmit?'dry-test:':'';
+ const scope=mode==='demo'?'demo:':mode==='test'&&!allowTestSubmit?'dry-test:':mode==='test'||id==='test'?'test:':'';
  return'ai-study-attempt:'+scope+id;
 }
 function loadBackup(id){try{const raw=localStorage.getItem(storageKey(id));return raw?JSON.parse(raw):null;}catch(e){return null;}}
@@ -143,14 +181,17 @@ function saveBackup(data,status){const record={status,updated_at:new Date().toIS
 function downloadBackup(json){const blob=new Blob([json],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=study.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 function finish(data,json,attempted){const heading=attempted?'已嘗試在背景送出':'測試完成，未送出資料';const status=attempted?'瀏覽器無法可靠確認 Google Forms 是否已收到。請由研究者在 Google 試算表依研究編號查核；不要因未看到 Google 確認頁而重複送出。':'這個模式沒有向 Google Forms 發出請求。';render(`<section class="panel"><h1>${heading}</h1><p class="status">${status}</p><p>研究編號：<code>${E(study.id)}</code></p><p class="muted">本機已保留一份作答備份。共用裝置使用者可在研究者完成查核後清除網站資料。</p><div class="actions"><button id="download" class="secondary">下載 JSON 備份</button></div><hr><p class="consent">${E(study.debrief)}</p></section>`);document.getElementById('download').onclick=()=>downloadBackup(json);}
 function backgroundPost(data,json){
- const previous=loadBackup(data.participant_id);if(previous?.status==='attempted'&&previous.data){showDuplicate();return;}
+ const previous=loadBackup(data.participant_id);
+ if(data.mode==='live'&&previous?.status==='attempted'&&previous.data){showDuplicate();return;}
  saveBackup(data,'pending');
  const form=document.createElement('form');form.method='POST';form.action=FORM_URL;form.target='form_sink';form.hidden=true;
  for(const [name,value] of [[ID_ENTRY,data.participant_id],[DATA_ENTRY,json]]){const input=document.createElement('input');input.name=name;input.value=value;form.appendChild(input);}
  document.body.appendChild(form);form.submit();form.remove();saveBackup(data,'attempted');setTimeout(()=>finish(data,json,true),900);
 }
 function submit(){
+ if(completed)return;
  if(trials.length!==8||sc.length!==24||!eligible||!consent||!study.id||!age||!ai)return error('作答資料不完整，無法提交。');
+ completed=true;
  const data=payload(),json=JSON.stringify(data);progress(22,'完成');
  if(mode==='demo'||(mode==='test'&&!allowTestSubmit)){saveBackup(data,'dry-run');finish(data,json,false);return;}
  render('<section class="panel"><h1>正在完成</h1><p>正在背景嘗試送出資料，請暫時不要關閉此頁。</p></section>');backgroundPost(data,json);
