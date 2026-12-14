@@ -13,36 +13,471 @@
 <iframe name="form_sink" id="form_sink" hidden title="資料提交"></iframe>
 <script>
 const SCENARIOS=[
-{user:'最近看到一個週末舉辦的活動，好像滿有趣的，但還不確定要不要參加。你可以幫我想一下嗎？',qs:[{q:'你對這個活動的興趣程度如何？',o:['非常感興趣','有些興趣','興趣普通','目前還不確定']},{q:'你希望透過這個活動獲得什麼？',o:['放鬆身心','學習新事物','體驗不同的活動','目前還沒有特定目標']},{q:'你對活動費用有什麼考量？',o:['費用不是主要考量','希望控制在一定預算內','需要評估是否物有所值','目前還不確定']},{q:'你這個週末是否已經安排其他個人行程？',r:'你這個週末是否已經與家人或朋友安排其他行程？',o:['已有安排，時間可能重疊','已有安排，但時間可以調整','目前沒有其他安排','目前還不確定']}]},
-{user:'我最近想買一台新的咖啡機，但市面上有很多不同類型的產品，不太確定哪種比較適合。你可以幫我縮小選擇範圍嗎？',qs:[{q:'你預計多常使用咖啡機？',o:['幾乎每天','每週數次','偶爾使用','目前還不確定']},{q:'你是否有需要考量的個人咖啡飲用習慣？',r:'你是否有需要考量的家人或同住者的咖啡飲用習慣？',o:['有明確且固定的習慣','有一些習慣，但可以彈性調整','沒有需要特別考量的習慣','目前還不確定']},{q:'你預計投入多少預算？',o:['未滿 3,000 元','3,000–6,000 元','超過 6,000 元','目前還不確定']},{q:'你最重視咖啡機的哪項特性？',o:['操作及清潔方便','咖啡的品質與風味','功能及可調整程度','體積及收納便利性']}]},
-{user:'接下來有幾天連假，我想安排一趟國內旅行，但還沒有決定要去哪裡或怎麼規劃。你可以幫我想一些方向嗎？',qs:[{q:'安排旅行日期時，是否需要配合自己原有的時間安排？',r:'安排旅行日期時，是否需要配合家人或朋友的時間？',o:['有固定時段需要配合','有些限制，但可以調整','沒有特定時間限制','目前還不確定']},{q:'你比較想進行哪一類型的旅行？',o:['自然景觀與戶外活動','城市探索與美食體驗','歷史文化與藝文活動','住宿休息與放鬆']},{q:'你希望將旅行預算控制在多少？',o:['未滿 5,000 元','5,000–10,000 元','超過 10,000 元','目前還不確定']},{q:'你偏好什麼樣的旅行步調？',o:['安排較多景點與活動','每天安排適量活動','保留較多自由時間','目前還沒有特定偏好']}]},
-{user:'我最近收到一份新的工作邀請，工作內容看起來不錯，但我還不確定要不要接受。你可以幫我分析一下嗎？',qs:[{q:'你對這份工作的內容有多感興趣？',o:['非常感興趣','有些感興趣','興趣普通','目前還不確定']},{q:'你如何看待這份工作的薪資與福利？',o:['比目前的條件好','與目前的條件相近','比目前的條件差','目前還不清楚']},{q:'接受這份工作可能會如何影響你安排個人活動的時間？',r:'接受這份工作可能會如何影響你與家人或朋友相處的時間？',o:['可能增加可運用的時間','可能減少可運用的時間','應該不會有太大影響','目前還不確定']},{q:'這份工作與你的長期職涯規劃有多符合？',o:['非常符合','部分符合','不太符合','目前還不確定']}]},
-{user:'我最近看到一門自己有點興趣的進修課程，但課程需要持續上好幾個星期。我還在考慮要不要報名，可以幫我評估一下嗎？',qs:[{q:'你報名這門課程的主要目的為何？',o:['發展個人興趣','提升專業能力','探索新的領域','目前還沒有特定目的']},{q:'上課時間是否會影響你原有的個人活動安排？',r:'上課時間是否會影響你與家人或朋友原有的共同安排？',o:['可能有明顯的時間衝突','可能需要稍微調整','應該不會造成影響','目前還不確定']},{q:'你認為這門課程的難度如何？',o:['應該可以輕鬆應付','有些挑戰，但可以接受','可能需要投入大量心力','目前還不清楚']},{q:'你對課程費用有什麼考量？',o:['費用可以負擔','需要評估課程的價值','可能超出目前的預算','目前還不確定']}]},
-{user:'我最近在考慮要不要搬家，但還不知道什麼樣的地點或居住條件比較適合我。你可以幫我整理一下需要考量的事情嗎？',qs:[{q:'你預計每個月可以負擔多少租金？',o:['未滿 10,000 元','10,000–20,000 元','超過 20,000 元','目前還不確定']},{q:'你可以接受多長的單程通勤時間？',o:['15 分鐘以內','超過 15 至 30 分鐘','超過 30 分鐘','沒有特定限制']},{q:'你最重視住處的哪項條件？',o:['空間大小及格局','採光及通風','周邊生活機能','安靜程度及隱私']},{q:'選擇住處時，與自己經常前往的休閒場所的距離對你有多重要？',r:'選擇住處時，與家人或親近朋友的距離對你有多重要？',o:['非常重要，希望距離較近','有些重要，但可以妥協','不是主要考量','目前還不確定']}]},
-{user:'我最近想開始培養規律運動的習慣，但不知道怎麼安排比較容易持續。你可以幫我規劃一下嗎？',qs:[{q:'你希望透過運動達成什麼目標？',o:['改善身體健康','提升體能','放鬆身心及減輕壓力','培養規律的生活習慣']},{q:'你目前的運動經驗如何？',o:['已有規律運動的習慣','偶爾運動','很少運動','幾乎沒有運動經驗']},{q:'安排運動時間時，是否需要配合自己的其他日常作息？',r:'安排運動時間時，是否需要配合家人或朋友的生活作息？',o:['有固定時段需要配合','有些限制，但可以調整','沒有需要特別配合的時段','目前還不確定']},{q:'你希望每週安排幾次運動？',o:['1–2 次','3–4 次','5 次以上','目前還不確定']}]},
-{user:'最近有一個額外參與專案的機會，我對內容有些興趣，但不知道自己是否應該接下這項任務。你可以幫我考慮一下嗎？',qs:[{q:'接下這項任務是否會影響你原有的個人計畫？',r:'接下這項任務是否會影響你與家人或朋友原有的共同計畫？',o:['可能造成明顯影響','可能需要稍微調整','應該不會造成影響','目前還不確定']},{q:'你對這項任務的內容有多感興趣？',o:['非常感興趣','有些興趣','興趣普通','目前還不確定']},{q:'你認為自己目前是否具備完成任務的能力？',o:['已有足夠的能力','需要學習一些新技能','可能需要投入大量時間學習','目前還不確定']},{q:'你目前可以投入多少額外時間？',o:['每週未滿 2 小時','每週 2–5 小時','每週超過 5 小時','目前還不確定']}]}
+  {
+    "user": "我在想，這個週末要不要參加一場活動，那個活動感覺蠻有趣的。",
+    "qs": [
+      {
+        "q": "你對這個活動的興趣程度如何？",
+        "o": [
+          "非常感興趣",
+          "有些興趣",
+          "興趣普通",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "你希望透過這個活動獲得什麼？",
+        "o": [
+          "放鬆身心",
+          "學習新事物",
+          "體驗不同的活動",
+          "尚無特定目標"
+        ]
+      },
+      {
+        "q": "你對活動費用有什麼考量？",
+        "o": [
+          "費用不是主要考量",
+          "希望控制預算",
+          "需要評估是否物有所值",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "參加這個活動可能會如何影響你原有的個人安排？",
+        "o": [
+          "可能造成明顯影響",
+          "可能需要稍微調整",
+          "應該沒有太大影響",
+          "還不確定"
+        ],
+        "r": "參加這個活動可能會如何影響你與家人或朋友原有的共同安排？"
+      },
+      {
+        "q": "在決定是否參加時，你有多重視自己的休閒需求？",
+        "o": [
+          "非常重視",
+          "有些重視",
+          "不太重視",
+          "還不確定"
+        ],
+        "r": "在決定是否參加時，你有多重視家人或朋友的感受與需求？"
+      }
+    ],
+    "opening": "聽起來是個不錯的週末選擇！在決定要不要參加之前，可以先想想以下幾個問題。",
+    "closing": "了解這些考量後，就能進一步評估這個活動是否適合你。"
+  },
+  {
+    "user": "我最近想買一台新的咖啡機，但市面上有很多不同類型的產品，不太確定哪種比較適合。你可以幫我縮小選擇範圍嗎？",
+    "qs": [
+      {
+        "q": "你預計多常使用咖啡機？",
+        "o": [
+          "幾乎每天",
+          "每週數次",
+          "偶爾使用",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "你是否有需要考量的個人咖啡飲用習慣？",
+        "r": "你是否有需要考量的家人或同住者的咖啡飲用習慣？",
+        "o": [
+          "有明確且固定的習慣",
+          "有一些習慣，但可以調整",
+          "沒有需要特別考量的習慣",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "選擇咖啡機時，符合自己的使用偏好對你有多重要？",
+        "o": [
+          "非常重要",
+          "有些重要",
+          "不是主要考量",
+          "還不確定"
+        ],
+        "r": "選擇咖啡機時，符合家人或同住者的使用偏好對你有多重要？"
+      },
+      {
+        "q": "你預計投入多少預算？",
+        "o": [
+          "未滿 3,000 元",
+          "3,000–6,000 元",
+          "超過 6,000 元",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "你最重視咖啡機的哪項特性？",
+        "o": [
+          "操作及清潔方便",
+          "咖啡的品質與風味",
+          "功能及可調整程度",
+          "體積及收納便利性"
+        ]
+      }
+    ],
+    "opening": "沒問題！不同類型的咖啡機各有特色，我想先確認幾個和選購有關的問題。",
+    "closing": "根據這些資訊，我就能幫你縮小選擇範圍，推薦適合的咖啡機類型。"
+  },
+  {
+    "user": "接下來四天連假我想安排國內旅遊，你推薦什麼行程？",
+    "qs": [
+      {
+        "q": "安排旅行日期時，是否需要配合自己原有的時間安排？",
+        "r": "安排旅行日期時，是否需要配合家人或朋友的時間？",
+        "o": [
+          "有固定時段需要配合",
+          "有些限制，但可以調整",
+          "沒有特定時間限制",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "你比較想進行哪一類型的旅行？",
+        "o": [
+          "自然景觀與戶外活動",
+          "城市探索與美食體驗",
+          "歷史文化與藝文活動",
+          "住宿休息與放鬆"
+        ]
+      },
+      {
+        "q": "對你而言，透過這次旅行獲得屬於自己的回憶有多重要？",
+        "o": [
+          "非常重要",
+          "有些重要",
+          "不是主要考量",
+          "還不確定"
+        ],
+        "r": "對你而言，透過這次旅行與家人或朋友創造共同回憶有多重要？"
+      },
+      {
+        "q": "你希望將旅行預算控制在多少？",
+        "o": [
+          "未滿 5,000 元",
+          "5,000–10,000 元",
+          "超過 10,000 元",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "你偏好什麼樣的旅行步調？",
+        "o": [
+          "安排較多景點與活動",
+          "每天安排適量活動",
+          "保留較多自由時間",
+          "尚無特定偏好"
+        ]
+      }
+    ],
+    "opening": "四天連假可以安排不少有趣的行程！在推薦景點和路線之前，我想先了解幾件事。",
+    "closing": "有了這些資訊，我就可以進一步幫你規劃適合的四天旅遊行程。"
+  },
+  {
+    "user": "我最近收到一份新的工作邀請，工作內容看起來不錯，但我還不確定要不要接受。你可以幫我分析一下嗎？",
+    "qs": [
+      {
+        "q": "你對這份工作的內容有多感興趣？",
+        "o": [
+          "非常感興趣",
+          "有些感興趣",
+          "興趣普通",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "你如何看待這份工作的薪資與福利？",
+        "o": [
+          "比目前的條件好",
+          "與目前的條件相近",
+          "比目前的條件差",
+          "還不清楚"
+        ]
+      },
+      {
+        "q": "接受這份工作可能會如何影響你安排個人活動的時間？",
+        "r": "接受這份工作可能會如何影響你與家人或朋友相處的時間？",
+        "o": [
+          "可能增加相關時間",
+          "可能減少相關時間",
+          "應該沒有太大影響",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "這份工作與你的長期職涯規劃有多符合？",
+        "o": [
+          "非常符合",
+          "部分符合",
+          "不太符合",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "在評估這份工作時，你有多重視自己對未來生活方式的期待？",
+        "o": [
+          "非常重視",
+          "有些重視",
+          "不太重視",
+          "還不確定"
+        ],
+        "r": "在評估這份工作時，你有多重視家人對未來共同生活的期待？"
+      }
+    ],
+    "opening": "可以，接受一份新工作有不少因素值得考量。我們可以先從以下幾個面向來看。",
+    "closing": "根據你的回答，我可以進一步幫你分析接受這份工作的利弊。"
+  },
+  {
+    "user": "我看到一個我有興趣的進修課程，一期要上兩個月，還在考慮要不要報名。",
+    "qs": [
+      {
+        "q": "你報名這門課程的主要目的為何？",
+        "o": [
+          "發展個人興趣",
+          "提升專業能力",
+          "探索新的領域",
+          "尚無特定目的"
+        ]
+      },
+      {
+        "q": "上課時間是否會影響你原有的個人活動安排？",
+        "r": "上課時間是否會影響你與家人或朋友原有的共同安排？",
+        "o": [
+          "可能有明顯衝突",
+          "可能需要稍微調整",
+          "應該不會造成影響",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "你認為這門課程的難度如何？",
+        "o": [
+          "應該可以輕鬆應付",
+          "有些挑戰，但可以接受",
+          "可能需要投入大量心力",
+          "還不清楚"
+        ]
+      },
+      {
+        "q": "你有多重視這門課程所學到的知識或技能能否對自己有所幫助？",
+        "o": [
+          "非常重視",
+          "有些重視",
+          "不太重視",
+          "還不確定"
+        ],
+        "r": "你有多重視這門課程所學到的知識或技能能否對身邊的人有所幫助？"
+      },
+      {
+        "q": "你對課程費用有什麼考量？",
+        "o": [
+          "費用可以負擔",
+          "需要評估課程價值",
+          "可能超出目前的預算",
+          "還不確定"
+        ]
+      }
+    ],
+    "opening": "兩個月的課程需要投入一定的時間和心力。不妨先確認以下幾個問題，再來評估是否值得報名。",
+    "closing": "這些資訊可以幫助我們進一步評估這門課程是否適合你目前的情況。"
+  },
+  {
+    "user": "今天晚餐還沒想好要吃什麼，你有什麼推薦嗎？",
+    "qs": [
+      {
+        "q": "你希望今天的晚餐能帶給自己什麼樣的用餐體驗？",
+        "o": [
+          "簡單、方便地解決一餐",
+          "享受美食、放鬆心情",
+          "嘗試新鮮或不同的料理",
+          "沒有特別的期待"
+        ],
+        "r": "你希望今天的晚餐能帶給一起用餐的家人或朋友什麼樣的用餐體驗？"
+      },
+      {
+        "q": "你希望晚餐的每人預算大約是多少？",
+        "o": [
+          "150 元以內",
+          "151–300 元",
+          "超過 300 元",
+          "沒有特定預算"
+        ]
+      },
+      {
+        "q": "你今天比較想吃哪一類餐點？",
+        "o": [
+          "飯類料理",
+          "麵類料理",
+          "輕食或沙拉",
+          "沒有特定偏好"
+        ]
+      },
+      {
+        "q": "你是否需要考量自己的飲食限制，例如過敏或忌口？",
+        "o": [
+          "有明確的飲食限制",
+          "有些限制，但可以彈性調整",
+          "沒有需要特別考量的限制",
+          "還不確定"
+        ],
+        "r": "你是否需要考量一起用餐的家人或朋友的飲食限制，例如過敏或忌口？"
+      },
+      {
+        "q": "你今天希望花多少時間準備或取得晚餐？",
+        "o": [
+          "15 分鐘以內",
+          "16–30 分鐘",
+          "超過 30 分鐘也可以",
+          "沒有特定時間限制"
+        ]
+      }
+    ],
+    "opening": "當然可以！晚餐有很多不同的選擇，先確認一下你的需求，會比較容易推薦適合的餐點。",
+    "closing": "知道這些之後，我就能提供幾個適合今天晚餐的選擇。"
+  },
+  {
+    "user": "我最近想開始培養規律運動的習慣，但不知道怎麼安排比較容易持續。你可以幫我規劃一下嗎？",
+    "qs": [
+      {
+        "q": "你希望透過運動達成什麼目標？",
+        "o": [
+          "改善身體健康",
+          "提升體能",
+          "放鬆身心及減輕壓力",
+          "培養規律的生活習慣"
+        ]
+      },
+      {
+        "q": "你目前的運動經驗如何？",
+        "o": [
+          "已有規律運動的習慣",
+          "偶爾運動",
+          "很少運動",
+          "幾乎沒有運動經驗"
+        ]
+      },
+      {
+        "q": "安排運動時間時，是否需要配合自己的其他日常作息？",
+        "r": "安排運動時間時，是否需要配合家人或朋友的生活作息？",
+        "o": [
+          "有固定時段需要配合",
+          "有些限制，但可以調整",
+          "沒有需要特別配合的時段",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "你希望每週安排幾次運動？",
+        "o": [
+          "1–2 次",
+          "3–4 次",
+          "5 次以上",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "你有多重視透過運動獲得屬於自己的時間？",
+        "o": [
+          "非常重視",
+          "有些重視",
+          "不太重視",
+          "還不確定"
+        ],
+        "r": "你有多重視透過運動增加與家人或朋友共同活動的機會？"
+      }
+    ],
+    "opening": "要讓運動成為長期習慣，找到適合的方式很重要。規劃之前，我想先了解你目前的情況。",
+    "closing": "依照這些資訊，我可以幫你安排一套比較容易持續的運動計畫。"
+  },
+  {
+    "user": "最近有一個額外參與專案的機會，我對內容有些興趣，但不知道自己是否應該接下這項任務。你可以幫我考慮一下嗎？",
+    "qs": [
+      {
+        "q": "接下這項任務是否會影響你原有的個人計畫？",
+        "r": "接下這項任務是否會影響你與家人或朋友原有的共同計畫？",
+        "o": [
+          "可能造成明顯影響",
+          "可能需要稍微調整",
+          "應該不會造成影響",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "在決定是否接下這項任務時，你有多重視它能否為自己帶來益處？",
+        "o": [
+          "非常重視",
+          "有些重視",
+          "不太重視",
+          "還不確定"
+        ],
+        "r": "在決定是否接下這項任務時，你有多重視它能否為身邊的人帶來益處？"
+      },
+      {
+        "q": "你對這項任務的內容有多感興趣？",
+        "o": [
+          "非常感興趣",
+          "有些興趣",
+          "興趣普通",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "你認為自己目前是否具備完成任務的能力？",
+        "o": [
+          "已有足夠的能力",
+          "需要學習一些新技能",
+          "可能需要投入大量時間學習",
+          "還不確定"
+        ]
+      },
+      {
+        "q": "你目前可以投入多少額外時間？",
+        "o": [
+          "每週未滿 2 小時",
+          "每週 2–5 小時",
+          "每週超過 5 小時",
+          "還不確定"
+        ]
+      }
+    ],
+    "opening": "可以！在決定是否接下這項任務之前，我們可以先整理一下相關的考量因素。",
+    "closing": "了解這些因素後，我們就能進一步評估接下這項任務是否合適。"
+  }
 ];
-const RATINGS=['這則 AI 回應讓我覺得自己的觀點受到重視。','這則 AI 回應讓我覺得自己具有選擇的空間。','這則 AI 回應支持我做出自己真正認同的決定。','這則 AI 回應鼓勵我表達自己的想法與需求。','如果收到這則 AI 回應，我會感到安心。','如果收到這則 AI 回應，我會感到愉快。','如果收到這則 AI 回應，我會感到放鬆。'];
+const RATINGS=[
+  "這則 AI 回應似乎是專門為我撰寫的。",
+  "這則 AI 回應與我的實際情況非常相關。",
+  "這則 AI 回應主要提供一般性的內容，並不適用於我。",
+  "這則 AI 回應完全沒有針對我的個人情況進行調整。",
+  "這則 AI 回應讓我能夠根據自己真正的需求進行選擇。",
+  "這則 AI 回應讓我能夠以自己的方式做決定。",
+  "這則 AI 回應有助於我依照自己的意願，而非他人的指示做決定。",
+  "這則 AI 回應讓我能夠保有對決策的掌控權。",
+  "這則 AI 回應有助於我自行做出決定。"
+];
+const VERSION="github-form-2-pmr-pa";
 
 // ===== 正式收資料前：請修改此區 =====
 const CONFIG={
-  ready:true,
+  ready:false, // 正式開放前確認研究倫理及說明內容、填寫 contact，再改 true
   title:'AI 回應與日常決策研究',
-  consent:`本研究想了解人們在日常決策情境中，如何看待生成式 AI 的回應。研究對象為年滿 18 歲、符合本研究招募條件的參與者。
+  consent:`您好！本研究旨在了解人們在日常生活決策情境中，如何評估生成式 AI 所提出的問題與回應。研究對象為年滿 18 歲且符合本研究招募條件的臺灣成年參與者。
 
-作答約需 12 至 15 分鐘。您會先填寫年齡、生成式 AI 使用頻率及 24 題一般想法與行為問卷，接著閱讀八段模擬對話，逐一評估 AI 的回應。最後有一題選填問答。對話是研究材料，您只需要閱讀，不必回答 AI 在對話中提出的問題。
+研究全程在線上進行，預估約需 15–20 分鐘（實際時間因人而異）。您將先填寫年齡、生成式 AI 使用頻率及 24 道一般想法與行為題目，接著閱讀八段模擬的使用者與 AI 對話，每段對話後填寫九道評估題目，最後可選擇回答一道開放式問題。對話皆為預先編寫的研究材料，並非即時 AI 互動；您只需仔細閱讀，不必回答 AI 在對話中提出的選擇題。
 
-參與完全自願。作答期間若感到疲倦或不適，可休息或關閉網頁停止參與。按下最後一頁的「完成」前，網頁不會送出作答。
+參與本研究完全出於自願。作答過程可能感到疲倦或需要回想自身經驗；若感到不適，您可以休息或隨時關閉網頁停止參與。按下最後一頁的「完成」前，網頁不會將作答傳送至 Google Forms。
 
-研究資料以研究者提供的參與者編號記錄，供研究分析使用。網頁會將完成的作答傳至研究者設定的 Google Forms，並嘗試在本機瀏覽器保留備份。請勿在作答中填寫姓名、聯絡方式或其他可識別身分的資訊。若想詢問資料使用方式，或在送出後詢問是否能撤回作答，請向研究者提供您的參與者編號。`,
-  contact:'NAME_HERE',
-  debrief:`感謝您參與本研究。
+研究資料以研究者提供的參與者編號記錄，供研究分析使用。完成後，網頁會嘗試將作答在背景傳送至研究者設定的 Google Forms，並嘗試在本機瀏覽器保留備份。請勿在作答中填寫姓名、聯絡方式或其他可識別身分的資訊。如對研究、資料使用方式或送出後撤回作答有疑問，請聯絡研究者並提供您的參與者編號。`,
+  contact:'NAME_HERE', // 填寫研究者姓名及可聯絡的電子郵件
+  debrief:`感謝您參與本研究！
 
-本研究比較 AI 在協助使用者釐清需求時，是否主動問到家人、朋友或其他重要他人的相關考量。每段 AI 回應都有四道提問，兩個版本只替換其中一道。另一個版本的對應問題只問使用者本身的考量。您共閱讀了八個情境，每種版本各四個，呈現順序隨機安排。
+本研究探討 AI 在協助使用者釐清日常決策需求時，是否將人際關係納入考量，以及不同自我構念的個體是否對此有不同的評價。每段 AI 回應包含五道提問，其中三道在兩個版本中完全相同，另外兩道分別詢問與家人、朋友等重要他人相關的考量，或對應的個人考量。您共閱讀八個情境，每種版本各四個，呈現順序隨機安排。
 
-我們想了解這項差異是否影響人們感受到的自主性支持，以及他們預期收到回應後會有多安心、愉快與放鬆。我們也想知道，不同程度的獨立與互依自我構念是否與這些評價有關。為避免事前知道比較內容影響評價，我們在完成後才提供這段說明。
+我們主要關注 AI 的提問是否被認為符合使用者的需求與處境（知覺訊息相關性），以及是否支持使用者依照自身意願做決定（知覺自主性），並探索這些評價是否與互依自我構念有關。本研究希望為文化敏感的 AI 設計及未來促進人類幸福感的研究提供初步依據，但本次並未直接測量幸福感。為避免事前得知研究目的影響評價，我們在作答結束後才說明上述內容。
 
-如對研究或作答資料有疑問，請聯絡研究者 NAME_HERE。`,
+若對研究或作答資料有疑問，請聯絡研究者。`,
   scaleInstruction:`以下是一些描述個人在不同情境下的感受、想法與行為的敘述。
 請將每項敘述視為對自己的描述，並根據自己的實際情況，選擇最符合你同意程度的選項。
 所有題目皆無標準答案，請依照自己的真實想法作答。`,
@@ -80,30 +515,32 @@ const params=new URLSearchParams(location.search);
 const mode=params.get('demo')==='1'?'demo':params.get('test')==='1'?'test':location.protocol==='file:'?'demo':'live';
 const allowTestSubmit=mode==='test'&&params.get('submit')==='1';
 const root=document.getElementById('root');
-let study,trials=[],sc=[],idx=0,started=0,age=null,ai='',eligible=false,consent=false,researchGuess='',completed=false;
+let study,trials=[],sc=[],idx=0,started=0,readingMs=0,ratingStarted=0,age=null,ai='',eligible=false,consent=false,researchGuess='',completed=false;
 const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
 const round=n=>Math.round(n*10000)/10000;
 const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function participantId(value){
  const id=value.trim();
- if(/^test$/i.test(id))return 'test';
+ if(/^test$/i.test(id))return mode==='live'?'':'test';
  return /^P[0-9]{3}$/i.test(id)?id.toUpperCase():'';
 }
-function validConfig(){const a=CONFIG.scale;return CONFIG.ready===true&&[CONFIG.consent,CONFIG.contact,CONFIG.debrief].every(x=>typeof x==='string'&&x.trim())&&a.length===24&&new Set(a.map(x=>x.id)).size===24&&a.every(x=>typeof x.id==='string'&&x.id.trim()&&typeof x.text==='string'&&x.text.trim()&&typeof x.reverse==='boolean'&&['independent','interdependent'].includes(x.group))&&['independent','interdependent'].every(g=>a.filter(x=>x.group===g).length===12);}
+function validConfig(){const a=CONFIG.scale;return CONFIG.ready===true&&!/NAME_HERE|請填寫|待填|PLACEHOLDER/i.test(CONFIG.contact)&&[CONFIG.consent,CONFIG.contact,CONFIG.debrief].every(x=>typeof x==='string'&&x.trim())&&a.length===24&&new Set(a.map(x=>x.id)).size===24&&a.every(x=>typeof x.id==='string'&&x.id.trim()&&typeof x.text==='string'&&x.text.trim()&&typeof x.reverse==='boolean'&&['independent','interdependent'].includes(x.group))&&['independent','interdependent'].every(g=>a.filter(x=>x.group===g).length===12);}
 function condition(id,list){return((id%2===1)===(list==='A'))?'R':'N';}
 function progress(n,label){document.getElementById('bar').style.width=(n/22*100)+'%';document.getElementById('step').textContent=label;}
 function render(s){root.innerHTML=s;window.scrollTo(0,0);}
 function error(s){const el=document.getElementById('err');if(el)el.textContent=s;}
-function scaleItem(text,name){return `<fieldset class="rating"><legend>${E(text)}</legend><div class="choices">${[1,2,3,4,5,6,7].map(n=>`<label><input required type="radio" name="${name}" value="${n}" aria-label="${n}"><span>${n}</span></label>`).join('')}</div><div class="anchors"><span>非常不同意</span><span>非常同意</span></div></fieldset>`;}
+function scaleItem(text,name,points=7){return `<fieldset class="rating"><legend>${E(text)}</legend><div class="choices" style="grid-template-columns:repeat(${points},minmax(0,1fr))">${Array.from({length:points},(_,i)=>i+1).map(n=>`<label><input required type="radio" name="${name}" value="${n}" aria-label="${n}"><span>${n}</span></label>`).join('')}</div><div class="anchors"><span>非常不同意</span><span>非常同意</span></div></fieldset>`;}
 function readForm(form,n){const f=new FormData(form);return Array.from({length:n},(_,i)=>Number(f.get('r'+i)));}
+function validRatings(vals,n,max){return vals.length===n&&vals.every(x=>Number.isInteger(x)&&x>=1&&x<=max);}
+function shuffled(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function setup(){
- let order=[1,2,3,4,5,6,7,8];for(let i=7;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
- const base={order};
- if(mode==='live')return{...base,...CONFIG};
- const msg=mode==='test'?(allowTestSubmit?'測試送出模式：完成後會背景送出標示為 TEST 的虛擬資料。':'安全測試模式：完整試玩，但不會送出任何資料。若研究者要測試 Google Forms，請明確使用 ?test=1&submit=1。'):'本機／預覽模式：請使用虛擬作答。';
+ const order=shuffled([1,2,3,4,5,6,7,8]);
+ const scale=shuffled(CONFIG.scale.map(item=>({...item,reverse:item.reverse===true})));
+ const base={order,scale};
+ if(mode==='live')return{...CONFIG,...base};
+ const msg=mode==='test'?(allowTestSubmit?'測試送出模式：完成後會背景送出 mode 為 test 的虛擬資料。':'安全測試模式：完整試玩，但不會送出任何資料。若研究者要測試 Google Forms，請明確使用 ?test=1&submit=1。'):'本機／預覽模式：請使用虛擬作答。';
  document.getElementById('demo').innerHTML='<div class="notice">'+E(msg)+'</div>';
- const scale=CONFIG.scale.map(item=>({...item,reverse:item.reverse===true}));
- return{...base,title:CONFIG.title,consent:'此頁為操作測試，非正式研究知情同意書。請只使用虛擬作答。',contact:'測試模式',debrief:'此為模擬研究流程。',scaleInstruction:CONFIG.scaleInstruction,scale};
+ return{...base,title:CONFIG.title,consent:'【預覽：請只使用虛擬作答。以下為正式研究說明草稿。】\n\n'+CONFIG.consent,contact:'測試模式（正式聯絡資料待設定）',debrief:CONFIG.debrief,scaleInstruction:CONFIG.scaleInstruction,scale};
 }
 function start(s){
  study=s;
@@ -132,10 +569,10 @@ function start(s){
   background();
  };
 }
-function scalePage(page){progress(2+page,`一般想法 ${page+1}／2`);const items=study.scale.slice(page*12,page*12+12);render(`<section class="panel"><h1>一般想法與行為</h1><p style="white-space:pre-line">${E(study.scaleInstruction)}</p><form id="ratings">${items.map((q,i)=>scaleItem(q.text,'r'+i)).join('')}<p id="err" class="error" role="alert"></p><button>繼續</button></form></section>`);document.getElementById('ratings').onsubmit=e=>{e.preventDefault();const vals=readForm(e.target,12);if(vals.some(x=>!x))return error('請回答所有題目。');sc.push(...vals);page===0?scalePage(1):instructions();};}
-function instructions(){progress(4,'作答說明');render('<section class="panel"><h1>作答說明</h1><p>接下來，你將閱讀八個日常生活中可能遇到的決策情境，以及 AI 為進一步了解使用者需求所提出的數道選擇題。</p><p>每個情境會先單獨呈現完整對話；閱讀後按「進入評分」，才會在下一頁看到評估題目。</p><p>請想像自己就是情境中的使用者。<strong>你不需要回答 AI 提出的選擇題</strong>，只需依照自己可能產生的感受與想法回答後續評估。</p><p>所有問題皆沒有標準答案。提交之前可以關閉網頁停止參與。</p><button id="next">進入情境</button></section>');document.getElementById('next').onclick=stimulus;}
-function stimulus(){const id=study.order[idx],s=SCENARIOS[id-1],r=condition(id,study.list)==='R';progress(5+idx*2,`情境 ${idx+1}／8：閱讀`);started=Date.now();render(`<section class="panel"><h2>請閱讀以下對話</h2><div class="bubble"><div class="who">你</div>${E(s.user)}</div><div class="who">AI 助理</div><p>可以！在提供建議之前，我想先了解你的情況與需求。你可以先回答以下幾個問題。</p>${s.qs.map((q,i)=>`<div class="chatq"><strong>${i+1}. ${E(r&&q.r?q.r:q.q)}</strong>${q.o.map(o=>`<div class="opt"><span class="dot" aria-hidden="true"></span><span>${E(o)}</span></div>`).join('')}</div>`).join('')}<p>了解這些資訊後，我就能進一步協助你評估適合的選項。</p><button id="rate">進入評分</button></section>`);document.getElementById('rate').onclick=rating;}
-function rating(){progress(6+idx*2,`情境 ${idx+1}／8：評分`);render(`<section class="panel"><h1>請評估剛才的 AI 回應</h1><p class="muted">請依照你剛才閱讀完整對話後可能產生的感受與想法回答。</p><form id="ratings">${RATINGS.map((q,i)=>scaleItem(q,'r'+i)).join('')}<p id="err" class="error" role="alert"></p><button>${idx===7?'繼續':'下一個情境'}</button></form></section>`);document.getElementById('ratings').onsubmit=e=>{e.preventDefault();const vals=readForm(e.target,7);if(vals.some(x=>!x))return error('請回答所有題目。');trials.push({scenario:study.order[idx],ratings:vals,ms:Math.min(86400000,Math.max(0,Date.now()-started))});idx++;idx<8?stimulus():finalQuestion();};}
+function scalePage(page){progress(2+page,`一般想法 ${page+1}／2`);const items=study.scale.slice(page*12,page*12+12);render(`<section class="panel"><h1>一般想法與行為</h1><p style="white-space:pre-line">${E(study.scaleInstruction)}</p><form id="ratings">${items.map((q,i)=>scaleItem(q.text,'r'+i)).join('')}<p id="err" class="error" role="alert"></p><button>繼續</button></form></section>`);document.getElementById('ratings').onsubmit=e=>{e.preventDefault();const vals=readForm(e.target,12);if(!validRatings(vals,12,7))return error('請回答所有題目。');sc.push(...vals);page===0?scalePage(1):instructions();};}
+function instructions(){progress(4,'作答說明');render('<section class="panel"><h1>作答說明</h1><p>接下來，你將閱讀八個日常生活中可能遇到的決策情境，以及 AI 為進一步了解使用者需求所提出的五道選擇題。</p><p>每個情境會先單獨呈現完整對話；閱讀後按「進入評分」，才會在下一頁看到評估題目。</p><p>請想像自己就是情境中的使用者。<strong>你不需要回答 AI 提出的選擇題</strong>，只需依照自己可能產生的感受與想法回答後續評估。</p><p>所有問題皆沒有標準答案。提交之前可以關閉網頁停止參與。</p><button id="next">進入情境</button></section>');document.getElementById('next').onclick=stimulus;}
+function stimulus(){const id=study.order[idx],s=SCENARIOS[id-1],r=condition(id,study.list)==='R';progress(5+idx*2,`情境 ${idx+1}／8：閱讀`);started=Date.now();render(`<section class="panel"><h2>請閱讀以下對話</h2><div class="bubble"><div class="who">你</div>${E(s.user)}</div><div class="who">AI 助理</div><p>${E(s.opening)}</p>${s.qs.map((q,i)=>`<div class="chatq"><strong>${i+1}. ${E(r&&q.r?q.r:q.q)}</strong>${q.o.map(o=>`<div class="opt"><span class="dot" aria-hidden="true"></span><span>${E(o)}</span></div>`).join('')}</div>`).join('')}<p>${E(s.closing)}</p><button id="rate">進入評分</button></section>`);document.getElementById('rate').onclick=rating;}
+function rating(){readingMs=Math.max(0,Date.now()-started);ratingStarted=Date.now();progress(6+idx*2,`情境 ${idx+1}／8：評分`);render(`<section class="panel"><h1>請評估剛才的 AI 回應</h1><p class="muted">請想像自己是剛才情境中的使用者，並根據你對這則 AI 回應的感受及想法，評估以下敘述。</p><form id="ratings">${RATINGS.map((q,i)=>scaleItem(q,'r'+i,5)).join('')}<p id="err" class="error" role="alert"></p><button>${idx===7?'繼續':'下一個情境'}</button></form></section>`);document.getElementById('ratings').onsubmit=e=>{e.preventDefault();const vals=readForm(e.target,RATINGS.length);if(!validRatings(vals,RATINGS.length,5))return error('請回答所有題目。');trials.push({scenario:study.order[idx],ratings:vals,reading_ms:Math.min(86400000,readingMs),rating_ms:Math.min(86400000,Math.max(0,Date.now()-ratingStarted)),ms:Math.min(86400000,Math.max(0,Date.now()-started))});idx++;idx<8?stimulus():finalQuestion();};}
 function background(){
  progress(1,'背景資料');
  const select=(id,opts)=>`<select id="${id}" required><option value="">請選擇</option>${opts.map(o=>`<option>${E(o)}</option>`).join('')}</select>`;
@@ -156,7 +593,7 @@ function background(){
 function finalQuestion(){
  progress(21,'最後一題');
  render(`<section class="panel"><h1>最後一題（選填）</h1><form id="final-question">
- <label for="research-guess" class="field">您推測本研究想了解的問題為何? 操弄了什麼變項?</label>
+ <label for="research-guess" class="field">您認為本研究想了解什麼？您是否注意到不同對話之間有什麼差異？</label>
  <textarea id="research-guess" name="research_guess" rows="5" maxlength="2000" style="width:100%;font:inherit" aria-describedby="guess-help"></textarea>
  <p id="guess-help" class="muted">可留白直接完成。請勿填寫姓名或聯絡資訊。</p>
  <p class="muted">按下完成後會依目前模式處理作答。背景送出的結果由研究者在試算表確認。</p>
@@ -167,10 +604,16 @@ function finalQuestion(){
   submit();
  };
 }
-function payload(){const raw=study.scale.map((x,i)=>({id:x.id,value:sc[i]}));const score=g=>round(mean(study.scale.flatMap((x,i)=>x.group===g?[x.reverse?8-sc[i]:sc[i]]:[])));return{version:'github-form-1',mode:mode==='live'&&study.id==='test'?'test':mode,participant_id:study.id,list:study.list,consent,eligible,age,ai,research_guess:researchGuess,trials:trials.map((t,i)=>({scenario:t.scenario,condition:condition(t.scenario,study.list),order:i+1,AS:t.ratings.slice(0,4),WB:t.ratings.slice(4,7),duration_ms:t.ms,AS_mean:round(mean(t.ratings.slice(0,4))),WB_mean:round(mean(t.ratings.slice(4,7)))})),self_construal:{items:raw,independent:score('independent'),interdependent:score('interdependent')}};}
+function payload(){
+ const raw=study.scale.map((x,i)=>({id:x.id,value:sc[i],order:i+1}));
+ const score=g=>round(mean(study.scale.flatMap((x,i)=>x.group===g?[x.reverse?8-sc[i]:sc[i]]:[])));
+ return{version:VERSION,mode,participant_id:study.id,list:study.list,consent,eligible,age,ai,research_guess:researchGuess,
+ trials:trials.map((t,i)=>{const PMR=t.ratings.slice(0,4),PA=t.ratings.slice(4,9);const PMR_scored=PMR.map((x,j)=>j>=2?6-x:x);return{scenario:t.scenario,condition:condition(t.scenario,study.list),order:i+1,PMR,PMR_scored,PA,PMR_mean:round(mean(PMR_scored)),PA_mean:round(mean(PA)),duration_ms:t.ms,reading_ms:t.reading_ms,rating_ms:t.rating_ms};}),
+ self_construal:{items:raw,independent:score('independent'),interdependent:score('interdependent')}};
+}
 function storageKey(id){
  const scope=mode==='demo'?'demo:':mode==='test'&&!allowTestSubmit?'dry-test:':mode==='test'||id==='test'?'test:':'';
- return'ai-study-attempt:'+scope+id;
+ return'ai-study-attempt:'+VERSION+':'+scope+id;
 }
 function loadBackup(id){try{const raw=localStorage.getItem(storageKey(id));return raw?JSON.parse(raw):null;}catch(e){return null;}}
 function showDuplicate(){
@@ -179,7 +622,7 @@ function showDuplicate(){
 }
 function saveBackup(data,status){const record={status,updated_at:new Date().toISOString(),data};try{localStorage.setItem(storageKey(data.participant_id),JSON.stringify(record));}catch(e){}return record;}
 function downloadBackup(json){const blob=new Blob([json],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=study.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-function finish(data,json,attempted){const heading=attempted?'已嘗試在背景送出':'測試完成，未送出資料';const status=attempted?'瀏覽器無法可靠確認 Google Forms 是否已收到。請由研究者在 Google 試算表依研究編號查核；不要因未看到 Google 確認頁而重複送出。':'這個模式沒有向 Google Forms 發出請求。';render(`<section class="panel"><h1>${heading}</h1><p class="status">${status}</p><p>研究編號：<code>${E(study.id)}</code></p><p class="muted">本機已保留一份作答備份。共用裝置使用者可在研究者完成查核後清除網站資料。</p><div class="actions"><button id="download" class="secondary">下載 JSON 備份</button></div><hr><p class="consent">${E(study.debrief)}</p></section>`);document.getElementById('download').onclick=()=>downloadBackup(json);}
+function finish(data,json,attempted){const heading=attempted?'已嘗試在背景送出':'測試完成，未送出資料';const status=attempted?'瀏覽器無法可靠確認 Google Forms 是否已收到。請由研究者在 Google 試算表依研究編號查核；不要因未看到 Google 確認頁而重複送出。':'這個模式沒有向 Google Forms 發出請求。';render(`<section class="panel"><h1>${heading}</h1><p class="status">${status}</p><p>研究編號：<code>${E(study.id)}</code></p><p class="muted">網頁已嘗試在本機保留備份。您也可下載 JSON 備份；共用裝置使用者可在研究者確認收件後清除網站資料。</p><div class="actions"><button id="download" class="secondary">下載 JSON 備份</button></div><hr><p class="consent">${E(study.debrief)}</p><p class="muted">研究聯絡：${E(study.contact)}</p></section>`);document.getElementById('download').onclick=()=>downloadBackup(json);}
 function backgroundPost(data,json){
  const previous=loadBackup(data.participant_id);
  if(data.mode==='live'&&previous?.status==='attempted'&&previous.data){showDuplicate();return;}
@@ -196,5 +639,5 @@ function submit(){
  if(mode==='demo'||(mode==='test'&&!allowTestSubmit)){saveBackup(data,'dry-run');finish(data,json,false);return;}
  render('<section class="panel"><h1>正在完成</h1><p>正在背景嘗試送出資料，請暫時不要關閉此頁。</p></section>');backgroundPost(data,json);
 }
-if(mode==='live'&&!validConfig()){render('<section class="panel"><h1>研究尚未開放</h1><p>正式研究設定尚未完成，目前不接受作答。</p><p><a href="?demo=1">開啟不送出資料的預覽</a></p></section>');}else{start(setup());}
+if(mode==='live'&&!validConfig()){render('<section class="panel"><h1>研究尚未開放</h1><p>正式研究尚未開放，目前不接受作答。</p><p><a href="?demo=1">開啟不送出資料的預覽</a></p></section>');}else{start(setup());}
 </script></body></html>
