@@ -30,6 +30,7 @@
 .reading-actions{display:flex;justify-content:flex-end;padding:0 0 5px;gap:8px}.reading-actions button{min-width:140px}
 .wait-panel{text-align:center;padding:40px 20px}.spinner{width:32px;height:32px;border:3px solid #dce4e5;border-top-color:#317b72;border-radius:50%;margin:0 auto 18px;animation:spin .85s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
 @media(max-width:480px){.chat-scroll{padding:16px 12px;max-height:60vh}.chat-header{padding:10px 12px}.chat-composer{padding:10px}.reading-instruction{padding:12px}.reading-actions button{width:100%}}
+.ai-tools{border:0;padding:0;margin:18px 0 0;min-width:0}.ai-tools legend{padding:0;font-weight:550}.ai-tools .check{cursor:pointer;margin:8px 0;display:flex;align-items:center;gap:8px;min-height:32px}.ai-tools input{margin:0;accent-color:#236e65}
 </style>
 </head>
 <body><main><header><span id="brand">AI 回應與日常決策研究</span><span id="step"></span></header><div class="track"><div id="bar"></div></div><div id="root" aria-live="polite"><div class="panel">載入問卷中…</div></div></main>
@@ -480,7 +481,7 @@ const RATINGS=[
   "這則 AI 回應讓我能夠保有對決策的掌控權。",
   "這則 AI 回應有助於我自行做出決定。"
 ];
-const VERSION="github-form-5-pmr-pa-neutral-chat";
+const VERSION="github-form-6-pmr-pa-ai-tools";
 const STORAGE_NAMESPACE="github-form-2-pmr-pa"; // 沿用既有正式收案的防重複紀錄
 
 // ===== 正式收資料前：請修改此區 =====
@@ -536,7 +537,7 @@ const CONFIG={
 const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSe_hrsivMQP_z0wGOhh_Sqo9Qw4rwTD3jYyZLlG9snFjdIUPQ/formResponse';
 const ID_ENTRY='entry.2145524151',DATA_ENTRY='entry.1206204876';
 const root=document.getElementById('root');
-let study,trials=[],sc=[],idx=0,started=0,readingMs=0,ratingStarted=0,age=null,ai='',eligible=false,consent=false,researchGuess='',completed=false;
+let study,trials=[],sc=[],idx=0,started=0,readingMs=0,ratingStarted=0,age=null,ai='',aiTools=[],eligible=false,consent=false,researchGuess='',completed=false;
 const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
 const round=n=>Math.round(n*10000)/10000;
 const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -648,7 +649,11 @@ function background(){
  render(`<section class="panel"><h1>背景資料</h1><form id="bg">
  <label class="field" for="age">年齡（整歲）</label>
  <input id="age" name="age" type="number" inputmode="numeric" min="18" step="1" required aria-describedby="err">
- <label class="field">你平常使用生成式 AI 的頻率？${select('ai',['從未','每月不到一次','每月數次','每週數次','幾乎每天','不透露'])}</label>
+ <label class="field">你平常使用生成式 AI 的頻率？${select('ai',['從未','每月不到一次','每月數次','每週數次','幾乎每天','每天數次'])}</label>
+ <fieldset class="ai-tools"><legend>你平常習慣使用哪些生成式 AI？（可複選）</legend>
+ <p class="muted" id="ai-tools-help">若沒有習慣使用的 AI，可不勾選。</p>
+ ${['ChatGPT','Claude','Gemini','其他'].map(tool=>`<label class="check"><input type="checkbox" name="ai_tools" value="${E(tool)}">${E(tool)}</label>`).join('')}
+ </fieldset>
  <p id="err" class="error" role="alert"></p><button disabled>繼續</button></form></section>`);
  gateForm(document.getElementById('bg'));
  document.getElementById('bg').onsubmit=e=>{
@@ -657,6 +662,7 @@ function background(){
   if(!Number.isSafeInteger(years)||years<18)return error('請輸入年滿 18 歲的整數年齡。');
   age=years;
   ai=document.getElementById('ai').value;
+  aiTools=new FormData(e.currentTarget).getAll('ai_tools');
   scalePage(0);
  };
 }
@@ -677,7 +683,7 @@ function finalQuestion(){
 function payload(){
  const raw=study.scale.map((x,i)=>({id:x.id,value:sc[i],order:i+1}));
  const score=g=>round(mean(study.scale.flatMap((x,i)=>x.group===g?[x.reverse?8-sc[i]:sc[i]]:[])));
- return{version:VERSION,mode:'live',participant_id:study.id,list:study.list,consent,eligible,age,ai,research_guess:researchGuess,
+ return{version:VERSION,mode:'live',participant_id:study.id,list:study.list,consent,eligible,age,ai,ai_tools:[...aiTools],research_guess:researchGuess,
  trials:trials.map((t,i)=>{const PMR=t.ratings.slice(0,4),PA=t.ratings.slice(4,9);const PMR_scored=PMR.map((x,j)=>j>=2?6-x:x);return{scenario:t.scenario,condition:condition(t.scenario,study.list),order:i+1,PMR,PMR_scored,PA,PMR_mean:round(mean(PMR_scored)),PA_mean:round(mean(PA)),duration_ms:t.ms,reading_ms:t.reading_ms,rating_ms:t.rating_ms};}),
  self_construal:{items:raw,independent:score('independent'),interdependent:score('interdependent')}};
 }
