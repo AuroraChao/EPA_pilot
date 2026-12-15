@@ -6,10 +6,33 @@
 <meta name="referrer" content="no-referrer">
 <title>AI 回應與日常決策研究</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,"Noto Sans TC",sans-serif;background:#f5f7f8;color:#202b31}main{max-width:800px;margin:auto;padding:22px 16px 52px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#51616b;margin-bottom:10px}.track{height:6px;background:#dce4e5;border-radius:5px;margin-bottom:22px}.track div{height:100%;background:#317b72;border-radius:5px;transition:width .2s}.panel{background:#fff;border:1px solid #e0e5e7;border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 4px 16px #23343a08}h1{font-size:25px;line-height:1.35;margin:0 0 16px}h2{font-size:19px;margin:0 0 14px}p{margin:0 0 12px}.bubble{background:#e9eff0;border-radius:16px 16px 4px 16px;margin:0 0 22px auto;padding:14px 18px;width:fit-content;max-width:90%}.who{font-size:13px;font-weight:650;color:#53656b;margin-bottom:5px}.chatq{border:1px solid #e2e7e8;padding:14px 16px;border-radius:12px;margin:12px 0}.chatq strong{display:block;margin-bottom:8px}.opt{display:flex;gap:10px;align-items:flex-start;padding:3px 0;font-size:15px}.dot{width:15px;height:15px;border:1px solid #a7b1b4;border-radius:50%;margin-top:5px;flex:none}.rating{border:0;border-bottom:1px solid #e4e9e9;margin:0;padding:14px 0 16px;min-width:0}.rating legend{font-weight:550;float:left;width:100%;margin-bottom:10px}.choices{clear:both;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.choices label{position:relative;cursor:pointer;min-width:0}.choices input{position:absolute;opacity:0;inset:0}.choices span{display:block;text-align:center;border:1px solid #cbd4d6;border-radius:8px;padding:9px 0}.choices input:checked+span{background:#e1f2ee;border-color:#317b72;color:#145b52;font-weight:700}.choices input:focus-visible+span{outline:3px solid #83b9b3}.anchors{display:flex;justify-content:space-between;font-size:12px;color:#5f6f76;margin-top:4px}button,.action{border:0;background:#236e65;color:#fff;padding:12px 22px;border-radius:9px;font:inherit;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{opacity:.5;cursor:wait}.secondary{background:#eef3f3;color:#245d57;border:1px solid #bdd1ce}.muted{color:#5f6f76;font-size:14px}.error{color:#9d3029;min-height:1.4em}.notice{background:#fff6de;border:1px solid #e6d29b;border-radius:9px;padding:12px;margin-bottom:15px}.consent{white-space:pre-wrap}.check{display:block;margin:14px 0}.check input{margin-right:8px}.field{display:block;margin:12px 0}select{display:block;width:100%;font:inherit;padding:10px;border:1px solid #bfcacd;border-radius:8px;background:#fff;margin:6px 0 12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.status{border-left:4px solid #c79a2b;padding:10px 14px;background:#fff9e9}code{overflow-wrap:anywhere}@media(max-width:480px){.panel{padding:16px}main{padding:14px 10px 32px}.chatq{padding:10px}.choices{gap:3px}.bubble{max-width:100%}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,"Noto Sans TC",sans-serif;background:#f5f7f8;color:#202b31}main{max-width:800px;margin:auto;padding:22px 16px 52px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#51616b;margin-bottom:10px}.track{height:6px;background:#dce4e5;border-radius:5px;margin-bottom:22px}.track div{height:100%;background:#317b72;border-radius:5px;transition:width .2s}.panel{background:#fff;border:1px solid #e0e5e7;border-radius:16px;padding:22px;margin:0 0 18px;box-shadow:0 4px 16px #23343a08}h1{font-size:25px;line-height:1.35;margin:0 0 16px}h2{font-size:19px;margin:0 0 14px}p{margin:0 0 12px}.bubble{background:#e9eff0;border-radius:16px 16px 4px 16px;margin:0 0 22px auto;padding:14px 18px;width:fit-content;max-width:90%}.who{font-size:13px;font-weight:650;color:#53656b;margin-bottom:5px}.chatq{border:1px solid #e2e7e8;padding:14px 16px;border-radius:12px;margin:12px 0}.chatq strong{display:block;margin-bottom:8px}.opt{display:flex;gap:10px;align-items:flex-start;padding:3px 0;font-size:15px}.dot{width:15px;height:15px;border:1px solid #a7b1b4;border-radius:50%;margin-top:5px;flex:none}.rating{border:0;border-bottom:1px solid #e4e9e9;margin:0;padding:14px 0 16px;min-width:0}.rating legend{font-weight:550;float:left;width:100%;margin-bottom:10px}.choices{clear:both;display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.choices label{position:relative;cursor:pointer;min-width:0}.choices input{position:absolute;opacity:0;inset:0}.choices span{display:block;text-align:center;border:1px solid #cbd4d6;border-radius:8px;padding:9px 0}.choices input:checked+span{background:#e1f2ee;border-color:#317b72;color:#145b52;font-weight:700}.choices input:focus-visible+span{outline:3px solid #83b9b3}.anchors{display:flex;justify-content:space-between;font-size:12px;color:#5f6f76;margin-top:4px}button,.action{border:0;background:#236e65;color:#fff;padding:12px 22px;border-radius:9px;font:inherit;font-weight:650;cursor:pointer;text-decoration:none;display:inline-block}button:disabled{background:#d1d5db;color:#626870;opacity:1;cursor:not-allowed;box-shadow:none;border-color:#d1d5db}.secondary{background:#eef3f3;color:#245d57;border:1px solid #bdd1ce}.muted{color:#5f6f76;font-size:14px}.error{color:#9d3029;min-height:1.4em}.notice{background:#fff6de;border:1px solid #e6d29b;border-radius:9px;padding:12px;margin-bottom:15px}.consent{white-space:pre-wrap}.check{display:block;margin:14px 0}.check input{margin-right:8px}.field{display:block;margin:12px 0}select{display:block;width:100%;font:inherit;padding:10px;border:1px solid #bfcacd;border-radius:8px;background:#fff;margin:6px 0 12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.status{border-left:4px solid #c79a2b;padding:10px 14px;background:#fff9e9}code{overflow-wrap:anywhere}@media(max-width:480px){.panel{padding:16px}main{padding:14px 10px 32px}.chatq{padding:10px}.choices{gap:3px}.bubble{max-width:100%}}
+[hidden]{display:none!important}
+#dialogue summary{cursor:pointer;color:#245d57;font-weight:650;padding:9px 0;list-style-position:inside}
+#dialogue summary:focus-visible{outline:3px solid #83b9b3;outline-offset:3px;border-radius:5px}
+#dialogue:not([open]){margin-bottom:0}
+#rating-panel h1:focus{outline:none}
+
+/* Separate instructions, simulated chat, and study controls. */
+#stimulus-panel{background:transparent;border:0;box-shadow:none;padding:0}
+.reading-instruction{margin:0 0 14px;padding:15px 18px;background:#fff;border:1px solid #e0e5e7;border-radius:12px}
+.reading-instruction h2{margin:0 0 6px}.reading-instruction p{margin:0}
+#dialogue{background:white;border:1px solid #e0e5e7;border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 4px 16px #23343a08}
+#dialogue summary{padding:12px 16px}
+.chat-shell{background:#fff;color:#202123;display:flex;flex-direction:column;overflow:hidden}
+.chat-header{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid #ededed;color:#202123;font-weight:650;font-size:15px}
+.chat-scroll{overflow-y:auto;overscroll-behavior:contain;max-height:clamp(310px,60vh,660px);padding:22px 22px 16px;scrollbar-gutter:stable;outline:none}
+.chat-scroll:focus-visible{outline:2px solid #83b9b3;outline-offset:-2px}
+.chat-scroll .bubble{background:#f2f2f2;color:#202123;border-radius:20px;padding:12px 16px;margin-bottom:26px;max-width:85%;white-space:pre-wrap}
+.chat-scroll .who{color:#343434;font-size:13px}.chat-scroll .bubble .who{display:none}
+.chat-scroll .chatq{border:0;border-radius:0;padding:0;margin:15px 0 18px;min-width:0}.chat-scroll .chatq legend{font-weight:600;padding:0;margin-bottom:6px;max-width:100%}.chat-scroll .opt{padding:6px 8px 6px 13px;align-items:center;cursor:pointer;border-radius:7px}.chat-scroll .opt:hover{background:#f4f4f4}.chat-scroll .opt:has(input:checked){background:#e9f3f1}.chat-scroll .opt input{width:16px;height:16px;margin:0;flex:none;accent-color:#236e65;cursor:pointer}.chat-scroll .opt input:focus-visible{outline:2px solid #317b72;outline-offset:3px}
+.chat-composer{padding:12px 16px 10px;border-top:1px solid #f1f1f1;background:#fff}.fake-input{border:1px solid #dedede;border-radius:24px;display:flex;align-items:center;gap:10px;padding:10px 12px;color:#8a8a8a;font-size:14px;box-shadow:0 2px 7px #00000008;user-select:none}.fake-input span:nth-child(2){flex:1}.fake-plus{font-size:22px;line-height:1}.fake-send{background:#dedede;color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-weight:700}.fake-note{text-align:center;color:#777;font-size:11px;margin:7px 0 0}
+.reading-actions{display:flex;justify-content:flex-end;padding:0 0 5px;gap:8px}.reading-actions button{min-width:140px}
+.wait-panel{text-align:center;padding:40px 20px}.spinner{width:32px;height:32px;border:3px solid #dce4e5;border-top-color:#317b72;border-radius:50%;margin:0 auto 18px;animation:spin .85s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+@media(max-width:480px){.chat-scroll{padding:16px 12px;max-height:60vh}.chat-header{padding:10px 12px}.chat-composer{padding:10px}.reading-instruction{padding:12px}.reading-actions button{width:100%}}
 </style>
 </head>
-<body><main><header><span id="brand">AI 回應與日常決策研究</span><span id="step"></span></header><div class="track"><div id="bar"></div></div><div id="demo"></div><div id="root" aria-live="polite"><div class="panel">載入問卷中…</div></div></main>
+<body><main><header><span id="brand">AI 回應與日常決策研究</span><span id="step"></span></header><div class="track"><div id="bar"></div></div><div id="root" aria-live="polite"><div class="panel">載入問卷中…</div></div></main>
 <iframe name="form_sink" id="form_sink" hidden title="資料提交"></iframe>
 <script>
 const SCENARIOS=[
@@ -457,25 +480,26 @@ const RATINGS=[
   "這則 AI 回應讓我能夠保有對決策的掌控權。",
   "這則 AI 回應有助於我自行做出決定。"
 ];
-const VERSION="github-form-2-pmr-pa";
+const VERSION="github-form-5-pmr-pa-neutral-chat";
+const STORAGE_NAMESPACE="github-form-2-pmr-pa"; // 沿用既有正式收案的防重複紀錄
 
 // ===== 正式收資料前：請修改此區 =====
 const CONFIG={
-  ready:false, // 正式開放前確認研究倫理及說明內容、填寫 contact，再改 true
+  ready:true, // 正式開放前確認研究倫理及說明內容、填寫 contact，再改 true
   title:'AI 回應與日常決策研究',
-  consent:`您好！本研究旨在了解人們在日常生活決策情境中，如何評估生成式 AI 所提出的問題與回應。研究對象為年滿 18 歲且符合本研究招募條件的臺灣成年參與者。
+  consent:`您好！本研究旨在了解人們在日常生活決策情境中，如何評估生成式 AI 所提出的問題與回應。
 
-研究全程在線上進行，預估約需 15–20 分鐘（實際時間因人而異）。您將先填寫年齡、生成式 AI 使用頻率及 24 道一般想法與行為題目，接著閱讀八段模擬的使用者與 AI 對話，每段對話後填寫九道評估題目，最後可選擇回答一道開放式問題。對話皆為預先編寫的研究材料，並非即時 AI 互動；您只需仔細閱讀，不必回答 AI 在對話中提出的選擇題。
+研究全程線上進行，預估約需 15–20 分鐘。填寫個人基本資訊與完成 24 道一般想法與行為題目後，您將接著閱讀八段模擬的使用者與 AI 對話。每段對話都由使用者先提一個問題，接著 AI 會追問問題；對話皆為預先編寫的研究材料，並非即時 AI 互動，您只需仔細閱讀，也可以自由點選 AI 在對話中提出的選擇題，但不必作答，這些選項不會被記錄或送出。閱讀完畢後，按下「閱讀完畢」，即可填寫評估對話的題目。
 
-參與本研究完全出於自願。作答過程可能感到疲倦或需要回想自身經驗；若感到不適，您可以休息或隨時關閉網頁停止參與。按下最後一頁的「完成」前，網頁不會將作答傳送至 Google Forms。
+參與本研究完全出於自願。作答過程可能感到疲倦或需要回想自身經驗；若感到不適，您可以休息或隨時關閉網頁停止參與。
 
-研究資料以研究者提供的參與者編號記錄，供研究分析使用。完成後，網頁會嘗試將作答在背景傳送至研究者設定的 Google Forms，並嘗試在本機瀏覽器保留備份。請勿在作答中填寫姓名、聯絡方式或其他可識別身分的資訊。如對研究、資料使用方式或送出後撤回作答有疑問，請聯絡研究者並提供您的參與者編號。`,
-  contact:'NAME_HERE', // 填寫研究者姓名及可聯絡的電子郵件
+研究資料以研究者提供的參與者編號記錄，供研究分析使用。請勿在作答中填寫姓名、聯絡方式或其他可識別身分的資訊。如對研究、資料使用方式或送出後撤回作答有疑問，請聯絡研究者並提供您的參與者編號。`,
+  contact:'趙增涵',
   debrief:`感謝您參與本研究！
 
 本研究探討 AI 在協助使用者釐清日常決策需求時，是否將人際關係納入考量，以及不同自我構念的個體是否對此有不同的評價。每段 AI 回應包含五道提問，其中三道在兩個版本中完全相同，另外兩道分別詢問與家人、朋友等重要他人相關的考量，或對應的個人考量。您共閱讀八個情境，每種版本各四個，呈現順序隨機安排。
 
-我們主要關注 AI 的提問是否被認為符合使用者的需求與處境（知覺訊息相關性），以及是否支持使用者依照自身意願做決定（知覺自主性），並探索這些評價是否與互依自我構念有關。本研究希望為文化敏感的 AI 設計及未來促進人類幸福感的研究提供初步依據，但本次並未直接測量幸福感。為避免事前得知研究目的影響評價，我們在作答結束後才說明上述內容。
+我們主要關注 AI 的提問是否被認為符合使用者的需求與處境（知覺訊息相關性），以及是否支持使用者依照自身意願做決定（知覺自主性），並探索這些評價是否與互依自我構念有關。本研究希望為文化敏感的 AI 設計及未來促進人類幸福感的研究提供初步依據。
 
 若對研究或作答資料有疑問，請聯絡研究者。`,
   scaleInstruction:`以下是一些描述個人在不同情境下的感受、想法與行為的敘述。
@@ -511,9 +535,6 @@ const CONFIG={
 
 const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSe_hrsivMQP_z0wGOhh_Sqo9Qw4rwTD3jYyZLlG9snFjdIUPQ/formResponse';
 const ID_ENTRY='entry.2145524151',DATA_ENTRY='entry.1206204876';
-const params=new URLSearchParams(location.search);
-const mode=params.get('demo')==='1'?'demo':params.get('test')==='1'?'test':location.protocol==='file:'?'demo':'live';
-const allowTestSubmit=mode==='test'&&params.get('submit')==='1';
 const root=document.getElementById('root');
 let study,trials=[],sc=[],idx=0,started=0,readingMs=0,ratingStarted=0,age=null,ai='',eligible=false,consent=false,researchGuess='',completed=false;
 const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
@@ -521,13 +542,19 @@ const round=n=>Math.round(n*10000)/10000;
 const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function participantId(value){
  const id=value.trim();
- if(/^test$/i.test(id))return mode==='live'?'':'test';
  return /^P[0-9]{3}$/i.test(id)?id.toUpperCase():'';
 }
 function validConfig(){const a=CONFIG.scale;return CONFIG.ready===true&&!/NAME_HERE|請填寫|待填|PLACEHOLDER/i.test(CONFIG.contact)&&[CONFIG.consent,CONFIG.contact,CONFIG.debrief].every(x=>typeof x==='string'&&x.trim())&&a.length===24&&new Set(a.map(x=>x.id)).size===24&&a.every(x=>typeof x.id==='string'&&x.id.trim()&&typeof x.text==='string'&&x.text.trim()&&typeof x.reverse==='boolean'&&['independent','interdependent'].includes(x.group))&&['independent','interdependent'].every(g=>a.filter(x=>x.group===g).length===12);}
 function condition(id,list){return((id%2===1)===(list==='A'))?'R':'N';}
 function progress(n,label){document.getElementById('bar').style.width=(n/22*100)+'%';document.getElementById('step').textContent=label;}
 function render(s){root.innerHTML=s;window.scrollTo(0,0);}
+// All required forms stay disabled until their fields are valid.
+function gateForm(form,extra=()=>true){
+ const button=form.querySelector('button:not([type="button"])');
+ if(!button)return;
+ const update=()=>{button.disabled=!(form.checkValidity()&&extra());};
+ form.addEventListener('input',update);form.addEventListener('change',update);update();
+}
 function error(s){const el=document.getElementById('err');if(el)el.textContent=s;}
 function scaleItem(text,name,points=7){return `<fieldset class="rating"><legend>${E(text)}</legend><div class="choices" style="grid-template-columns:repeat(${points},minmax(0,1fr))">${Array.from({length:points},(_,i)=>i+1).map(n=>`<label><input required type="radio" name="${name}" value="${n}" aria-label="${n}"><span>${n}</span></label>`).join('')}</div><div class="anchors"><span>非常不同意</span><span>非常同意</span></div></fieldset>`;}
 function readForm(form,n){const f=new FormData(form);return Array.from({length:n},(_,i)=>Number(f.get('r'+i)));}
@@ -536,23 +563,20 @@ function shuffled(items){const a=[...items];for(let i=a.length-1;i>0;i--){const 
 function setup(){
  const order=shuffled([1,2,3,4,5,6,7,8]);
  const scale=shuffled(CONFIG.scale.map(item=>({...item,reverse:item.reverse===true})));
- const base={order,scale};
- if(mode==='live')return{...CONFIG,...base};
- const msg=mode==='test'?(allowTestSubmit?'測試送出模式：完成後會背景送出 mode 為 test 的虛擬資料。':'安全測試模式：完整試玩，但不會送出任何資料。若研究者要測試 Google Forms，請明確使用 ?test=1&submit=1。'):'本機／預覽模式：請使用虛擬作答。';
- document.getElementById('demo').innerHTML='<div class="notice">'+E(msg)+'</div>';
- return{...base,title:CONFIG.title,consent:'【預覽：請只使用虛擬作答。以下為正式研究說明草稿。】\n\n'+CONFIG.consent,contact:'測試模式（正式聯絡資料待設定）',debrief:CONFIG.debrief,scaleInstruction:CONFIG.scaleInstruction,scale};
+ return{...CONFIG,order,scale};
 }
 function start(s){
  study=s;
  document.getElementById('brand').textContent=s.title;
  progress(0,'研究說明');
  render(`<section class="panel"><h1>${E(s.title)}</h1><p class="consent">${E(s.consent)}</p><p class="muted">研究聯絡：${E(s.contact)}</p><form id="consent">
- <label class="check"><input type="checkbox" required name="eligible">我已年滿 18 歲，且符合臺灣研究參與者的招募條件。</label>
+ <label class="check"><input type="checkbox" required name="eligible">我已年滿 18 歲。</label>
  <label class="check"><input type="checkbox" required name="agree">我已閱讀說明，自願參與本研究。</label>
  <label class="field" for="participant">參與者編號</label>
  <input id="participant" name="participant" type="text" autocomplete="off" aria-describedby="participant-help err" required>
- <p id="participant-help" class="muted">${mode==='live'?'請輸入研究者提供的編號，例如 P001。':'請輸入 test、P001 或 P002。'}</p>
- <p id="err" class="error" role="alert"></p><button>開始</button></form></section>`);
+ <p id="participant-help" class="muted">請輸入研究者提供的編號，例如 P001。</p>
+ <p id="err" class="error" role="alert"></p><button disabled>開始</button></form></section>`);
+ gateForm(document.getElementById('consent'),()=>Boolean(participantId(document.getElementById('participant').value)));
  document.getElementById('consent').onsubmit=e=>{
   e.preventDefault();
   const fields=new FormData(e.currentTarget);
@@ -560,19 +584,64 @@ function start(s){
   const id=participantId(fields.get('participant')||'');
   if(!id)return error('請輸入 P 加三位數字的編號，例如 P001。');
   study.id=id;
-  study.list=id==='test'||Number(id.slice(-1))%2===1?'A':'B';
+  study.list=Number(id.slice(-1))%2===1?'A':'B';
   eligible=consent=true;
   const previous=loadBackup(study.id);
-  if(mode==='live'&&id!=='test'&&previous?.status==='attempted'&&previous.data){
+  if(previous?.status==='attempted'&&previous.data){
    return showDuplicate();
   }
   background();
  };
 }
-function scalePage(page){progress(2+page,`一般想法 ${page+1}／2`);const items=study.scale.slice(page*12,page*12+12);render(`<section class="panel"><h1>一般想法與行為</h1><p style="white-space:pre-line">${E(study.scaleInstruction)}</p><form id="ratings">${items.map((q,i)=>scaleItem(q.text,'r'+i)).join('')}<p id="err" class="error" role="alert"></p><button>繼續</button></form></section>`);document.getElementById('ratings').onsubmit=e=>{e.preventDefault();const vals=readForm(e.target,12);if(!validRatings(vals,12,7))return error('請回答所有題目。');sc.push(...vals);page===0?scalePage(1):instructions();};}
-function instructions(){progress(4,'作答說明');render('<section class="panel"><h1>作答說明</h1><p>接下來，你將閱讀八個日常生活中可能遇到的決策情境，以及 AI 為進一步了解使用者需求所提出的五道選擇題。</p><p>每個情境會先單獨呈現完整對話；閱讀後按「進入評分」，才會在下一頁看到評估題目。</p><p>請想像自己就是情境中的使用者。<strong>你不需要回答 AI 提出的選擇題</strong>，只需依照自己可能產生的感受與想法回答後續評估。</p><p>所有問題皆沒有標準答案。提交之前可以關閉網頁停止參與。</p><button id="next">進入情境</button></section>');document.getElementById('next').onclick=stimulus;}
-function stimulus(){const id=study.order[idx],s=SCENARIOS[id-1],r=condition(id,study.list)==='R';progress(5+idx*2,`情境 ${idx+1}／8：閱讀`);started=Date.now();render(`<section class="panel"><h2>請閱讀以下對話</h2><div class="bubble"><div class="who">你</div>${E(s.user)}</div><div class="who">AI 助理</div><p>${E(s.opening)}</p>${s.qs.map((q,i)=>`<div class="chatq"><strong>${i+1}. ${E(r&&q.r?q.r:q.q)}</strong>${q.o.map(o=>`<div class="opt"><span class="dot" aria-hidden="true"></span><span>${E(o)}</span></div>`).join('')}</div>`).join('')}<p>${E(s.closing)}</p><button id="rate">進入評分</button></section>`);document.getElementById('rate').onclick=rating;}
-function rating(){readingMs=Math.max(0,Date.now()-started);ratingStarted=Date.now();progress(6+idx*2,`情境 ${idx+1}／8：評分`);render(`<section class="panel"><h1>請評估剛才的 AI 回應</h1><p class="muted">請想像自己是剛才情境中的使用者，並根據你對這則 AI 回應的感受及想法，評估以下敘述。</p><form id="ratings">${RATINGS.map((q,i)=>scaleItem(q,'r'+i,5)).join('')}<p id="err" class="error" role="alert"></p><button>${idx===7?'繼續':'下一個情境'}</button></form></section>`);document.getElementById('ratings').onsubmit=e=>{e.preventDefault();const vals=readForm(e.target,RATINGS.length);if(!validRatings(vals,RATINGS.length,5))return error('請回答所有題目。');trials.push({scenario:study.order[idx],ratings:vals,reading_ms:Math.min(86400000,readingMs),rating_ms:Math.min(86400000,Math.max(0,Date.now()-ratingStarted)),ms:Math.min(86400000,Math.max(0,Date.now()-started))});idx++;idx<8?stimulus():finalQuestion();};}
+function scalePage(page){progress(2+page,`一般想法 ${page+1}／2`);const items=study.scale.slice(page*12,page*12+12);render(`<section class="panel"><h1>一般想法與行為</h1><p style="white-space:pre-line">${E(study.scaleInstruction)}</p><form id="ratings">${items.map((q,i)=>scaleItem(q.text,'r'+i)).join('')}<p id="err" class="error" role="alert"></p><button disabled>繼續</button></form></section>`);gateForm(document.getElementById('ratings'));document.getElementById('ratings').onsubmit=e=>{e.preventDefault();const vals=readForm(e.target,12);if(!validRatings(vals,12,7))return error('請回答所有題目。');sc.push(...vals);page===0?scalePage(1):instructions();};}
+function instructions(){progress(4,'作答說明');render('<section class="panel"><h1>作答說明</h1><p>接下來，你將閱讀八個日常生活中可能遇到的決策情境，以及 AI 為進一步了解使用者需求所提出的五道選擇題。</p><p>每個情境會先呈現完整對話。閱讀完畢後，請按下「閱讀完畢」；對話將自動摺疊，並在同一頁顯示評估題目。若需要確認內容，可以再展開對話。</p><p>請想像自己就是情境中的使用者。<strong>你可以自由點選 AI 提出的選擇題，也可以不作答；選項不會被記錄或送出。</strong> 請依照自己可能產生的感受與想法回答後續評估。</p><p>所有問題皆沒有標準答案。提交之前可以關閉網頁停止參與。</p><button id="next">進入情境</button></section>');document.getElementById('next').onclick=stimulus;}
+function stimulus(){
+ const id=study.order[idx],s=SCENARIOS[id-1],r=condition(id,study.list)==='R';
+ progress(5+idx*2,`情境 ${idx+1}／8：閱讀`);
+ render(`<section class="panel" id="stimulus-panel">
+  <div class="reading-instruction" id="reading-reminder"><h2>請閱讀以下 AI 使用對話</h2><p>請想像你自己是提問的使用者，仔細閱讀完整對話。你可以自由點選 AI 提出的選擇題，也可以不作答；選項不會被記錄。請捲動至對話底部，再按「閱讀完畢」。</p></div>
+  <details id="dialogue" open><summary id="dialogue-summary" hidden>重新展開對話</summary>
+  <div class="chat-shell"><div class="chat-header">AI 助理</div>
+  <div class="chat-scroll" id="chat-scroll" tabindex="0" role="region" aria-label="AI 模擬對話，可捲動閱讀">
+  <div class="bubble"><div class="who">你</div>${E(s.user)}</div><p>${E(s.opening)}</p>${s.qs.map((q,i)=>`<fieldset class="chatq"><legend>${i+1}. ${E(r&&q.r?q.r:q.q)}</legend>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="stimulus-option-${i}" value="${j+1}" autocomplete="off"><span>${E(o)}</span></label>`).join('')}</fieldset>`).join('')}<p>${E(s.closing)}</p></div>
+  <div class="chat-composer" aria-hidden="true"><div class="fake-input"><span class="fake-plus">＋</span><span>詢問任何問題</span><span class="fake-send">↑</span></div><p class="fake-note">模擬畫面，無須輸入文字</p></div></div></details>
+  <div class="reading-actions" id="reading-actions"><button id="rate" type="button" disabled>閱讀完畢</button></div></section>
+ <section class="panel" id="rating-panel" hidden><h1 id="rating-heading" tabindex="-1">請評估剛才的 AI 回應</h1><p class="muted">請想像自己是剛才情境中的使用者，並根據你對這則 AI 回應的感受及想法，評估以下敘述。</p><form id="ratings">${RATINGS.map((q,i)=>scaleItem(q,'r'+i,5)).join('')}<p id="err" class="error" role="alert"></p><button disabled>${idx===7?'繼續':'下一個情境'}</button></form></section>`);
+ const dialogue=document.getElementById('dialogue'),summary=document.getElementById('dialogue-summary');
+ const rate=document.getElementById('rate'),panel=document.getElementById('rating-panel');
+ let ratingOpen=false;
+ // 題目已在同一頁 DOM 中，但閱讀完畢前不顯示、不接受互動。
+ panel.inert=true;
+ const scroll=document.getElementById('chat-scroll');
+ const checkRead=()=>{if(scroll.scrollHeight-scroll.clientHeight-scroll.scrollTop<=8)rate.disabled=false;};
+ scroll.addEventListener('scroll',checkRead,{passive:true});
+ requestAnimationFrame(checkRead);
+ gateForm(document.getElementById('ratings'));
+ started=Date.now();
+ rate.onclick=()=>{
+  if(ratingOpen||rate.disabled)return;
+  readingMs=Math.max(0,Date.now()-started);
+  ratingOpen=true;
+  dialogue.open=false;
+  summary.hidden=false;
+  document.getElementById('reading-actions').hidden=true;
+  document.getElementById('reading-reminder').hidden=true;
+  panel.hidden=false;panel.inert=false;
+  progress(6+idx*2,`情境 ${idx+1}／8：評分`);
+  window.scrollTo(0,0);
+  document.getElementById('rating-heading').focus({preventScroll:true});
+  ratingStarted=Date.now();
+ };
+ dialogue.addEventListener('toggle',()=>{if(ratingOpen)summary.textContent=dialogue.open?'摺疊對話':'重新展開對話';});
+ document.getElementById('ratings').onsubmit=e=>{
+  e.preventDefault();if(!ratingOpen)return;
+  const vals=readForm(e.currentTarget,RATINGS.length);
+  if(!validRatings(vals,RATINGS.length,5))return error('請回答所有題目。');
+  const now=Date.now();
+  trials.push({scenario:id,ratings:vals,reading_ms:Math.min(86400000,readingMs),rating_ms:Math.min(86400000,Math.max(0,now-ratingStarted)),ms:Math.min(86400000,Math.max(0,now-started))});
+  idx++;idx<8?stimulus():finalQuestion();
+ };
+}
 function background(){
  progress(1,'背景資料');
  const select=(id,opts)=>`<select id="${id}" required><option value="">請選擇</option>${opts.map(o=>`<option>${E(o)}</option>`).join('')}</select>`;
@@ -580,7 +649,8 @@ function background(){
  <label class="field" for="age">年齡（整歲）</label>
  <input id="age" name="age" type="number" inputmode="numeric" min="18" step="1" required aria-describedby="err">
  <label class="field">你平常使用生成式 AI 的頻率？${select('ai',['從未','每月不到一次','每月數次','每週數次','幾乎每天','不透露'])}</label>
- <p id="err" class="error" role="alert"></p><button>繼續</button></form></section>`);
+ <p id="err" class="error" role="alert"></p><button disabled>繼續</button></form></section>`);
+ gateForm(document.getElementById('bg'));
  document.getElementById('bg').onsubmit=e=>{
   e.preventDefault();
   const years=Number(document.getElementById('age').value);
@@ -596,7 +666,7 @@ function finalQuestion(){
  <label for="research-guess" class="field">您認為本研究想了解什麼？您是否注意到不同對話之間有什麼差異？</label>
  <textarea id="research-guess" name="research_guess" rows="5" maxlength="2000" style="width:100%;font:inherit" aria-describedby="guess-help"></textarea>
  <p id="guess-help" class="muted">可留白直接完成。請勿填寫姓名或聯絡資訊。</p>
- <p class="muted">按下完成後會依目前模式處理作答。背景送出的結果由研究者在試算表確認。</p>
+ <p class="muted">按下完成後，請稍候，直到出現研究結束畫面。</p>
  <p id="err" class="error" role="alert"></p><button>完成</button></form></section>`);
  document.getElementById('final-question').onsubmit=e=>{
   e.preventDefault();
@@ -607,37 +677,32 @@ function finalQuestion(){
 function payload(){
  const raw=study.scale.map((x,i)=>({id:x.id,value:sc[i],order:i+1}));
  const score=g=>round(mean(study.scale.flatMap((x,i)=>x.group===g?[x.reverse?8-sc[i]:sc[i]]:[])));
- return{version:VERSION,mode,participant_id:study.id,list:study.list,consent,eligible,age,ai,research_guess:researchGuess,
+ return{version:VERSION,mode:'live',participant_id:study.id,list:study.list,consent,eligible,age,ai,research_guess:researchGuess,
  trials:trials.map((t,i)=>{const PMR=t.ratings.slice(0,4),PA=t.ratings.slice(4,9);const PMR_scored=PMR.map((x,j)=>j>=2?6-x:x);return{scenario:t.scenario,condition:condition(t.scenario,study.list),order:i+1,PMR,PMR_scored,PA,PMR_mean:round(mean(PMR_scored)),PA_mean:round(mean(PA)),duration_ms:t.ms,reading_ms:t.reading_ms,rating_ms:t.rating_ms};}),
  self_construal:{items:raw,independent:score('independent'),interdependent:score('interdependent')}};
 }
-function storageKey(id){
- const scope=mode==='demo'?'demo:':mode==='test'&&!allowTestSubmit?'dry-test:':mode==='test'||id==='test'?'test:':'';
- return'ai-study-attempt:'+VERSION+':'+scope+id;
-}
+function storageKey(id){return'ai-study-attempt:'+STORAGE_NAMESPACE+':'+id;}
 function loadBackup(id){try{const raw=localStorage.getItem(storageKey(id));return raw?JSON.parse(raw):null;}catch(e){return null;}}
 function showDuplicate(){
  progress(22,'完成');
  render('<section class="panel"><h1>此編號已有送出紀錄</h1><p>此瀏覽器曾用這個編號嘗試送出。請聯絡研究者查核收件狀態。</p></section>');
 }
 function saveBackup(data,status){const record={status,updated_at:new Date().toISOString(),data};try{localStorage.setItem(storageKey(data.participant_id),JSON.stringify(record));}catch(e){}return record;}
-function downloadBackup(json){const blob=new Blob([json],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=study.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
-function finish(data,json,attempted){const heading=attempted?'已嘗試在背景送出':'測試完成，未送出資料';const status=attempted?'瀏覽器無法可靠確認 Google Forms 是否已收到。請由研究者在 Google 試算表依研究編號查核；不要因未看到 Google 確認頁而重複送出。':'這個模式沒有向 Google Forms 發出請求。';render(`<section class="panel"><h1>${heading}</h1><p class="status">${status}</p><p>研究編號：<code>${E(study.id)}</code></p><p class="muted">網頁已嘗試在本機保留備份。您也可下載 JSON 備份；共用裝置使用者可在研究者確認收件後清除網站資料。</p><div class="actions"><button id="download" class="secondary">下載 JSON 備份</button></div><hr><p class="consent">${E(study.debrief)}</p><p class="muted">研究聯絡：${E(study.contact)}</p></section>`);document.getElementById('download').onclick=()=>downloadBackup(json);}
+function finish(){render(`<section class="panel"><h1>作答已送出</h1><p>感謝您的參與！您已完成本研究，可以關閉此視窗。</p><hr><p class="consent">${E(study.debrief)}</p><p class="muted">研究聯絡：${E(study.contact)}</p></section>`);}
 function backgroundPost(data,json){
  const previous=loadBackup(data.participant_id);
- if(data.mode==='live'&&previous?.status==='attempted'&&previous.data){showDuplicate();return;}
+ if(previous?.status==='attempted'&&previous.data){showDuplicate();return;}
  saveBackup(data,'pending');
  const form=document.createElement('form');form.method='POST';form.action=FORM_URL;form.target='form_sink';form.hidden=true;
  for(const [name,value] of [[ID_ENTRY,data.participant_id],[DATA_ENTRY,json]]){const input=document.createElement('input');input.name=name;input.value=value;form.appendChild(input);}
- document.body.appendChild(form);form.submit();form.remove();saveBackup(data,'attempted');setTimeout(()=>finish(data,json,true),900);
+ document.body.appendChild(form);form.submit();saveBackup(data,'attempted');setTimeout(()=>{form.remove();finish();},3000);
 }
 function submit(){
  if(completed)return;
  if(trials.length!==8||sc.length!==24||!eligible||!consent||!study.id||!age||!ai)return error('作答資料不完整，無法提交。');
  completed=true;
  const data=payload(),json=JSON.stringify(data);progress(22,'完成');
- if(mode==='demo'||(mode==='test'&&!allowTestSubmit)){saveBackup(data,'dry-run');finish(data,json,false);return;}
- render('<section class="panel"><h1>正在完成</h1><p>正在背景嘗試送出資料，請暫時不要關閉此頁。</p></section>');backgroundPost(data,json);
+ render('<section class="panel wait-panel" role="status"><div class="spinner" aria-hidden="true"></div><h1>正在送出資料，請稍候</h1><p>請暫時不要關閉此視窗。</p></section>');backgroundPost(data,json);
 }
-if(mode==='live'&&!validConfig()){render('<section class="panel"><h1>研究尚未開放</h1><p>正式研究尚未開放，目前不接受作答。</p><p><a href="?demo=1">開啟不送出資料的預覽</a></p></section>');}else{start(setup());}
+if(!validConfig()){render('<section class="panel"><h1>研究尚未開放</h1><p>正式研究尚未開放，目前不接受作答。</p></section>');}else{start(setup());}
 </script></body></html>
