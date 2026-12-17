@@ -607,7 +607,7 @@ function stimulus(){
   <div class="bubble"><div class="who">你</div>${E(s.user)}</div><p>${E(s.opening)}</p>${s.qs.map((q,i)=>`<fieldset class="chatq"><legend>${i+1}. ${E(r&&q.r?q.r:q.q)}</legend>${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="stimulus-option-${i}" value="${j+1}" autocomplete="off"><span>${E(o)}</span></label>`).join('')}</fieldset>`).join('')}<p>${E(s.closing)}</p></div>
   <div class="chat-composer" aria-hidden="true"><div class="fake-input"><span class="fake-plus">＋</span><span>詢問任何問題</span><span class="fake-send">↑</span></div><p class="fake-note">模擬畫面，無須輸入文字</p></div></div></details>
   <div class="reading-actions" id="reading-actions"><button id="rate" type="button" disabled>閱讀完畢</button></div></section>
- <section class="panel" id="rating-panel" hidden><h1 id="rating-heading" tabindex="-1">請評估剛才的 AI 回應</h1><p class="muted">請想像自己是剛才情境中的使用者，並根據你對這則 AI 回應的感受及想法，評估以下敘述。</p><form id="ratings">${RATINGS.map((q,i)=>scaleItem(q,'r'+i,5)).join('')}<p id="err" class="error" role="alert"></p><button disabled>${idx===7?'繼續':'下一個情境'}</button></form></section>`);
+ <section class="panel" id="rating-panel" hidden><h1 id="rating-heading" tabindex="-1">請評估剛才的 AI 釐清提問</h1><p class="muted">請想像自己是剛才情境中的使用者，並根據你對這則 AI 釐清提問的感受及想法，評估以下敘述。</p><form id="ratings">${RATINGS.map((q,i)=>scaleItem(q,'r'+i,5)).join('')}<p id="err" class="error" role="alert"></p><button disabled>${idx===7?'繼續':'下一個情境'}</button></form></section>`);
  const dialogue=document.getElementById('dialogue'),summary=document.getElementById('dialogue-summary');
  const rate=document.getElementById('rate'),panel=document.getElementById('rating-panel');
  let ratingOpen=false;
